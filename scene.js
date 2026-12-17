@@ -19,7 +19,7 @@ scene.add(new THREE.Mesh(
 ));
 
 const camera = new THREE.PerspectiveCamera(56, 720 / 1280, 0.1, 160);
-const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+const renderer = new THREE.WebGLRenderer({ antialias: false, preserveDrawingBuffer: true });
 renderer.setSize(720, 1280);
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -32,7 +32,7 @@ scene.add(new THREE.HemisphereLight(0xffe8cc, 0x3b5e2b, 0.95));
 const sunLight = new THREE.DirectionalLight(0xffd280, 1.75);
 sunLight.position.set(-14, 24, -22);
 sunLight.castShadow = true;
-sunLight.shadow.mapSize.set(1024, 1024);
+sunLight.shadow.mapSize.set(512, 512);
 const d = 22;
 sunLight.shadow.camera.left = -d; sunLight.shadow.camera.right = d;
 sunLight.shadow.camera.top = d; sunLight.shadow.camera.bottom = -d;
@@ -66,7 +66,7 @@ function addCloud(x, y, z, s) {
     const m = new THREE.Mesh(new RoundedBoxGeometry(w, h, dep, 2, 0.25), mat);
     m.position.set(px, py, pz); g.add(m);
   }
-  g.position.set(x, y, z); g.scale.setScalar(s); scene.add(g); clouds.push(g);
+  g.position.set(x, y, z); g.scale.setScalar(s); scene.add(g); g.userData.bx = x; clouds.push(g);
 }
 addCloud(-5, 15, -24, 1.2); addCloud(5, 17, -30, 1.4); addCloud(0, 14, -17, 1.0);
 
@@ -99,11 +99,11 @@ function createBigHouse(x, z, rotY, wallColor, roofColor) {
   const porch = new THREE.Mesh(new THREE.BoxGeometry(3.4, 0.35, 1.5), new THREE.MeshStandardMaterial({ color: 0x8D6E63 }));
   porch.position.set(0, 0.17, 3.5); porch.receiveShadow = true;
   const porchRoof = new THREE.Mesh(new THREE.BoxGeometry(3.6, 0.25, 1.6), new THREE.MeshStandardMaterial({ color: roofColor }));
-  porchRoof.position.set(0, 4.65, 3.5); porchRoof.castShadow = true;
+  porchRoof.position.set(0, 6.05, 3.5); porchRoof.castShadow = true;
 
   for (const px of new Array(-1.55, 1.55)) {
-    const pillar = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 4.35, 12), new THREE.MeshStandardMaterial({ color: 0xFFFFFF }));
-    pillar.position.set(px, 2.3, 4.1); pillar.castShadow = true; h.add(pillar);
+    const pillar = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 5.8, 12), new THREE.MeshStandardMaterial({ color: 0xFFFFFF }));
+    pillar.position.set(px, 3.0, 4.1); pillar.castShadow = true; h.add(pillar);
   }
 
   const doorFrame = new THREE.Mesh(new THREE.BoxGeometry(1.9, 4.3, 0.25), new THREE.MeshStandardMaterial({ color: 0xFFFFFF }));
@@ -187,7 +187,7 @@ const motes = [];
 for (let i = 0; i < 55; i++) {
   const m = new THREE.Mesh(new THREE.SphereGeometry(0.06, 6, 6), new THREE.MeshBasicMaterial({ color: 0xFFF3B0 }));
   m.position.set(((i * 19) % 14) - 7, 0.6 + ((i * 7) % 6), ((i * 23) % 18) - 10);
-  scene.add(m); motes.push(m);
+  m.userData.by = m.position.y; scene.add(m); motes.push(m);
 }
 
 function createCharacter({ skin, shirt, sleeveColor, pants, hairColor, outfit }) {
@@ -225,30 +225,77 @@ function createCharacter({ skin, shirt, sleeveColor, pants, hairColor, outfit })
   const headPivot = new THREE.Group();
   headPivot.position.set(0, 2.58, 0);
 
-  const faceCanvas = document.createElement('canvas'); faceCanvas.width = 512; faceCanvas.height = 256;
+  // FACE: transparent 1024x648 decal on a thin cylinder panel hugging the front of the head
+  // (the old lathe UVs squashed the face onto the head bevels, so it is drawn on its own panel now)
+  const FACE_W = 512, FACE_H = 324;
+  const faceCanvas = document.createElement('canvas'); faceCanvas.width = FACE_W * 2; faceCanvas.height = FACE_H * 2;
   const ctx = faceCanvas.getContext('2d');
   const faceTex = new THREE.CanvasTexture(faceCanvas);
+  faceTex.colorSpace = THREE.SRGBColorSpace;
+  faceTex.anisotropy = 4;
+  let faceMode = '';
+
+  function sweatDrop(x, y) {
+    ctx.fillStyle = '#4FC3F7';
+    ctx.beginPath();
+    ctx.moveTo(x, y - 22);
+    ctx.bezierCurveTo(x + 18, y - 2, x + 15, y + 16, x, y + 16);
+    ctx.bezierCurveTo(x - 15, y + 16, x - 18, y - 2, x, y - 22);
+    ctx.fill();
+    ctx.fillStyle = '#E1F5FE';
+    ctx.beginPath(); ctx.arc(x - 5, y + 3, 4, 0, Math.PI * 2); ctx.fill();
+  }
 
   function drawFace(mode) {
-    ctx.fillStyle = skin; ctx.fillRect(0, 0, 512, 256);
-    ctx.fillStyle = '#111111';
-    ctx.fillRect(204, mode === 'scared' ? 62 : 76, 32, 8);
-    ctx.fillRect(276, mode === 'scared' ? 62 : 76, 32, 8);
-    ctx.beginPath(); ctx.ellipse(222, 108, 12, 18, 0, 0, Math.PI * 2); ctx.fill();
-    ctx.beginPath(); ctx.ellipse(290, 108, 12, 18, 0, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = '#FFFFFF';
-    ctx.beginPath(); ctx.arc(218, 100, 4.5, 0, Math.PI * 2); ctx.fill();
-    ctx.beginPath(); ctx.arc(286, 100, 4.5, 0, Math.PI * 2); ctx.fill();
+    if (mode === faceMode) return;
+    faceMode = mode;
+    ctx.setTransform(2, 0, 0, 2, 0, 0);
+    ctx.clearRect(0, 0, FACE_W, FACE_H);
+    const scared = mode === 'scared';
+    const talk = mode === 'talk';
+    const ex = 78, eyeY = scared ? 106 : 112;
 
+    // eyes
+    for (const s of [-1, 1]) {
+      const cx = 256 + s * ex;
+      if (scared) {
+        ctx.fillStyle = '#FFFFFF';
+        ctx.beginPath(); ctx.ellipse(cx, eyeY, 34, 44, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = '#111111'; ctx.lineWidth = 7;
+        ctx.beginPath(); ctx.ellipse(cx, eyeY, 34, 44, 0, 0, Math.PI * 2); ctx.stroke();
+        ctx.fillStyle = '#111111';
+        ctx.beginPath(); ctx.arc(cx - s * 4, eyeY + 2, 11, 0, Math.PI * 2); ctx.fill();
+      } else {
+        ctx.fillStyle = '#111111';
+        ctx.beginPath(); ctx.ellipse(cx, eyeY, 25, 35, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#FFFFFF';
+        ctx.beginPath(); ctx.arc(cx - 8, eyeY - 12, 9, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+
+    // eyebrows (inner ends rise when scared)
+    ctx.strokeStyle = '#111111'; ctx.lineWidth = 13; ctx.lineCap = 'round';
+    const by = scared ? 44 : (talk ? 52 : 60);
+    for (const s of [-1, 1]) {
+      const bx = 256 + s * ex;
+      ctx.beginPath();
+      if (scared) { ctx.moveTo(bx - s * 30, by - 12); ctx.lineTo(bx + s * 30, by + 8); }
+      else { ctx.moveTo(bx - 30, by); ctx.lineTo(bx + 30, by); }
+      ctx.stroke();
+    }
+
+    // mouth
     ctx.fillStyle = '#111111';
-    if (mode === 'talk') {
-      ctx.beginPath(); ctx.arc(256, 165, 19, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = '#E53935'; ctx.beginPath(); ctx.arc(256, 173, 10, 0, Math.PI); ctx.fill();
-    } else if (mode === 'scared') {
-      ctx.beginPath(); ctx.ellipse(256, 168, 15, 23, 0, 0, Math.PI * 2); ctx.fill();
+    if (talk) {
+      ctx.beginPath(); ctx.ellipse(256, 240, 36, 32, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#E53935'; ctx.beginPath(); ctx.ellipse(256, 254, 20, 12, 0, 0, Math.PI * 2); ctx.fill();
+    } else if (scared) {
+      ctx.beginPath(); ctx.ellipse(256, 248, 28, 42, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#E53935'; ctx.beginPath(); ctx.ellipse(256, 268, 16, 12, 0, 0, Math.PI * 2); ctx.fill();
+      sweatDrop(256 - 150, 78); sweatDrop(256 + 158, 120);
     } else {
-      ctx.strokeStyle = '#111111'; ctx.lineWidth = 8; ctx.lineCap = 'round';
-      ctx.beginPath(); ctx.arc(256, 148, 28, 0.18 * Math.PI, 0.82 * Math.PI); ctx.stroke();
+      ctx.strokeStyle = '#111111'; ctx.lineWidth = 12; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.arc(256, 205, 54, 0.2 * Math.PI, 0.8 * Math.PI); ctx.stroke();
     }
     faceTex.needsUpdate = true;
   }
@@ -262,12 +309,18 @@ function createCharacter({ skin, shirt, sleeveColor, pants, hairColor, outfit })
     new THREE.Vector2(0.32, 0.86),
     new THREE.Vector2(0.0, 0.86)
   );
-  const headGeo = new THREE.LatheGeometry(pts, 28);
-  const headMesh = new THREE.Mesh(headGeo, new THREE.MeshStandardMaterial({ map: faceTex, roughness: 0.35 }));
-  // Rotate LatheGeometry so canvas center (u=0.5) faces directly forward (+Z)
-  headMesh.rotation.y = Math.PI;
+  const headMesh = new THREE.Mesh(new THREE.LatheGeometry(pts, 28), skinMat);
   headMesh.castShadow = true;
   headPivot.add(headMesh);
+
+  // cylinder panel: theta 0 = +Z (front), width = canvas aspect so nothing is stretched
+  const FACE_ARC = Math.PI * 0.55;
+  const faceMesh = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.456, 0.456, 0.5, 24, 1, true, -FACE_ARC / 2, FACE_ARC),
+    new THREE.MeshBasicMaterial({ map: faceTex, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 })
+  );
+  faceMesh.position.y = 0.45;
+  headPivot.add(faceMesh);
 
   const hairMat = new THREE.MeshStandardMaterial({ color: hairColor, roughness: 0.55 });
   const hairCap = new THREE.Mesh(new RoundedBoxGeometry(0.96, 0.32, 0.96, 4, 0.14), hairMat);
@@ -334,20 +387,114 @@ scene.add(npc1.group);
 const npc2 = createCharacter({ skin: '#D7A87E', shirt: '#00ACC1', sleeveColor: '#00838F', pants: '#37474F', hairColor: '#3E2723', outfit: 'hoodie' });
 scene.add(npc2.group);
 
+// ============================================================
+// TIMELINE (written by update_audio.js) - captions, motion and sound all lock to the voice
+// ============================================================
 const subEl = document.getElementById('subtitle');
-const captions = new Array(
-  { start: 0.0, end: 4.0, html: 'IN THIS TOWN,<br><span style="color:#FFE600">EVERY LIE GROWS YOUR HEAD!</span>' },
-  { start: 4.0, end: 7.8, html: '"I TOTALLY ATE ALL MY <span style="color:#FFE600">BROCCOLI</span> TODAY!"' },
-  { start: 7.8, end: 11.0, html: 'EVEN A TINY LIE MAKES IT <span style="color:#FFE600">POP!</span>' },
-  { start: 11.0, end: 18.0, html: 'MY FRIEND BRAGGED HE WAS THE <span style="color:#FFE600">BRAVEST</span> IN ROBLOX' },
-  { start: 18.0, end: 24.0, html: 'SO I DARED HIM TO KNOCK ON THE <span style="color:#FFE600">HAUNTED HOUSE</span>' },
-  { start: 24.0, end: 31.0, html: 'THE SECOND THE DOOR CREAKED, HE STARTED <span style="color:#FFE600">SHAKING...</span>' },
-  { start: 31.0, end: 38.0, html: '"I\'M NOT SCARED! THAT WAS JUST THE <span style="color:#FFE600">WIND!</span>"' },
-  { start: 38.0, end: 44.0, html: 'HE PANICKED AND SPRINTED BACK TO <span style="color:#FFE600">MY HOUSE!</span>' },
-  { start: 44.0, end: 50.0, html: 'STUCK SOLID IN THE DOORWAY!' },
-  { start: 50.0, end: 55.8, html: '"BRO... DOES MY HEAD LOOK BIG?!"' },
-  { start: 55.8, end: 60.0, html: '"NAH BRO, TOTALLY NORMAL!" 💀' }
-);
+document.getElementById('subtitle-box').style.zIndex = '5';
+
+let timeline;
+try {
+  timeline = await (await fetch('./timeline.json?' + Date.now())).json();
+} catch (e) {
+  console.error('timeline.json missing - run: node update_audio.js');
+  timeline = { total: 60, lines: [], events: [] };
+}
+const lines = timeline.lines;
+const EV = timeline.events || [];
+window.videoDuration = timeline.total;
+
+const NONE = { start: 0, end: 0, capEnd: 0 };
+const beat = (n) => lines.find((l) => l.beat === n) || NONE;
+const evs = (type, who) => EV.filter((e) => e.type === type && (!who || e.who === who));
+
+const bIntro = beat('intro'), bLie1 = beat('lie1'), bBrag = beat('brag'), bDare = beat('dare');
+const bPorch = beat('porch'), bGhost = beat('ghost'), bLie3 = beat('lie3'), bRun = beat('run');
+const bCrash = beat('crash'), bStuck = beat('stuck'), bLie4 = beat('lie4'), bOutro = beat('outro');
+
+const heroPops = evs('pop', 'hero'), friendPops = evs('pop', 'friend');
+const bonkT = evs('bonk').length ? evs('bonk')[0].t : bCrash.start + 1.9;
+const booT = evs('boo').length ? evs('boo')[0].t : bGhost.start + 1.1;
+const heroPop2 = heroPops.length > 1 ? heroPops[1].t : bLie4.start + 1.6;
+const freezeT = heroPop2 + 1.3;                       // freeze-frame ending starts here
+const runStart = Math.max(bRun.start + 0.4, bonkT - 4.6);
+
+// ---------- small helpers ----------
+const clamp01 = (x) => Math.min(1, Math.max(0, x));
+const ease = (x) => { x = clamp01(x); return x * x * (3 - 2 * x); };
+const easeOutBack = (x) => { x = clamp01(x) - 1; return 1 + 2.70158 * x * x * x + 1.70158 * x * x; };
+const lerp = (a, b, k) => a + (b - a) * k;
+const mix = (a, b, k) => a.map((v, i) => lerp(v, b[i], k));
+
+// head scale: each pop eases from the previous size to the new one with a bouncy overshoot
+function popScale(pops, t) {
+  let prev = 1, out = 1;
+  for (const p of pops) {
+    if (t >= p.t) out = prev + (p.scale - prev) * easeOutBack((t - p.t) / 0.55);
+    prev = p.scale;
+  }
+  return out;
+}
+
+function placeChar(ch, x, y, z, rot) { ch.group.position.set(x, y, z); ch.group.rotation.y = rot; }
+function gesture(ch, tt) { ch.rightArm.rotation.x = -1.1 + Math.sin(tt * 10) * 0.35; }
+function runLimbs(ch, tt, speed, amp) {
+  const sw = Math.sin(tt * speed) * amp;
+  ch.leftLeg.rotation.x = sw; ch.rightLeg.rotation.x = -sw;
+  ch.leftArm.rotation.x = -sw; ch.rightArm.rotation.x = sw;
+}
+function face(ch, talking, scared, tt) {
+  const open = talking && Math.sin(tt * 22) > 0;
+  ch.drawFace(open ? 'talk' : (scared ? 'scared' : 'idle'));
+}
+
+// ---------- ghost (pops out of the haunted house) ----------
+function createGhost() {
+  const g = new THREE.Group();
+  const mat = new THREE.MeshStandardMaterial({ color: 0xF4FBFF, roughness: 0.35, emissive: 0x88C8FF, emissiveIntensity: 0.45, transparent: true, opacity: 0.93 });
+  const head = new THREE.Mesh(new THREE.SphereGeometry(0.85, 24, 18), mat); head.position.y = 1.7;
+  const body = new THREE.Mesh(new THREE.CylinderGeometry(0.85, 0.95, 1.3, 24), mat); body.position.y = 1.05;
+  g.add(head, body);
+  for (let i = 0; i < 6; i++) {
+    const a = (i / 6) * Math.PI * 2;
+    const tail = new THREE.Mesh(new THREE.SphereGeometry(0.34, 12, 10), mat);
+    tail.position.set(Math.cos(a) * 0.62, 0.42 + (i % 2) * 0.12, Math.sin(a) * 0.62);
+    g.add(tail);
+  }
+  const dark = new THREE.MeshBasicMaterial({ color: 0x111111 });
+  const eyeL = new THREE.Mesh(new THREE.SphereGeometry(0.17, 12, 10), dark);
+  eyeL.scale.set(1, 1.5, 0.5); eyeL.position.set(-0.32, 1.85, 0.78);
+  const eyeR = eyeL.clone(); eyeR.position.x = 0.32;
+  const mouth = new THREE.Mesh(new THREE.SphereGeometry(0.26, 14, 12), dark);
+  mouth.scale.set(1, 1.3, 0.5); mouth.position.set(0, 1.35, 0.8);
+  const armL = new THREE.Mesh(new THREE.SphereGeometry(0.28, 12, 10), mat);
+  armL.scale.set(0.8, 1.4, 0.8); armL.position.set(-1.0, 1.6, 0.2); armL.rotation.z = 0.8;
+  const armR = armL.clone(); armR.position.x = 1.0; armR.rotation.z = -0.8;
+  g.add(eyeL, eyeR, mouth, armL, armR);
+  g.visible = false;
+  return g;
+}
+const ghost = createGhost();
+scene.add(ghost);
+
+// ---------- confetti burst for the exploding-head ending ----------
+const confetti = new THREE.Group();
+const confettiColors = [0xFFE600, 0xFF5252, 0x40C4FF, 0x69F0AE, 0xFFFFFF, 0xFFAB40];
+const confettiData = [];
+for (let i = 0; i < 44; i++) {
+  const m = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.16, 0.05), new THREE.MeshBasicMaterial({ color: confettiColors[i % 6] }));
+  const a = i * 2.399963, e = ((i * 37) % 100) / 100, sp = 3 + (((i * 53) % 100) / 100) * 5;
+  confettiData.push({ vx: Math.cos(a) * sp, vy: 2 + e * 6, vz: Math.sin(a) * sp * 0.6, spin: 4 + (i % 5) });
+  confetti.add(m);
+}
+confetti.visible = false;
+scene.add(confetti);
+
+// white flash overlay (DOM, so the screenshot captures it)
+const flashEl = document.createElement('div');
+flashEl.style.cssText = 'position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:3;';
+document.body.appendChild(flashEl);
+
 function resetPose(char) {
   char.leftLeg.rotation.set(0, 0, 0);
   char.rightLeg.rotation.set(0, 0, 0);
@@ -357,31 +504,38 @@ function resetPose(char) {
   char.group.position.y = 0;
 }
 
-function animateWalk(char, t, speed) {
-  const swing = Math.sin(t * speed) * 0.65;
-  char.leftLeg.rotation.x = swing; char.rightLeg.rotation.x = -swing;
-  char.leftArm.rotation.x = -swing; char.rightArm.rotation.x = swing;
-  char.group.position.y = Math.abs(Math.sin(t * speed)) * 0.08;
-}
+// ---------- world layout ----------
+const HERO0 = { x: -1.3, z: 1.5 }, FRIEND0 = { x: 1.2, z: 1.5 };
+const PORCH_F = { x: 4.9, z: -2.5 };       // in front of the haunted porch (right side)
+const DOOR_F = { x: -6.1, z: -2.5 };       // hero's porch (left side)
+const HERO_WATCH = { x: -2.2, z: 1.0 }, HERO_STAND = { x: -3.6, z: -0.2 };
+const FACE_CAM = -0.2;
+const heroWatchRot = Math.atan2(HERO_WATCH.x - HERO0.x, HERO_WATCH.z - HERO0.z);
+const heroStandRot = Math.atan2(HERO_STAND.x - HERO_WATCH.x, HERO_STAND.z - HERO_WATCH.z);
+
+const LIE3_CAM = [3.4, 3.2, 3.2, 5.0, 3.3, -2.4];
+const STUCK_CAM = [-1.0, 3.4, 6.2, -5.0, 3.3, -2.0];
+const FINAL_CAM = [0.5, 3.8, 7.0, -4.6, 3.3, -1.8];
+const chaseCam = (x) => [x + 3.2, 3.4, 4.2, x - 2.0, 3.0, -2.5];
+const shake = (t, t0, mag, dur) => (t >= t0 && t < t0 + dur ? mag * Math.exp(-(t - t0) * 6) : 0);
+
+window.setRenderSize = (w, h) => { renderer.setSize(w, h); camera.aspect = w / h; camera.updateProjectionMatrix(); };
 
 window.renderAtTime = (t) => {
-  const active = captions.find(c => t >= c.start && t < c.end);
-  subEl.innerHTML = active ? active.html : '';
+  const tf = Math.min(t, freezeT);                       // animation clock (stops at the freeze-frame)
 
-  clouds.forEach((c, i) => { c.position.x += Math.sin(t + i) * 0.002; });
-  motes.forEach((m, i) => { m.position.y += Math.sin(t * 2 + i) * 0.004; });
+  const act = lines.find((l) => t >= l.start && t < l.capEnd);
+  subEl.innerHTML = act ? act.html : '';
 
-  // Background NPCs walk on sidewalks during Acts 1-3, then stay off-camera during Acts 4-5
-  if (t < 37.5) {
-    const npc1Z = -19 + ((t * 0.95) % 24);
-    npc1.group.position.set(-4.6, 0, npc1Z);
-    npc1.group.rotation.y = 0;
-    animateWalk(npc1, t, 10);
+  clouds.forEach((c, i) => { c.position.x = c.userData.bx + Math.sin(tf * 0.5 + i) * 0.6; });
+  motes.forEach((m, i) => { m.position.y = m.userData.by + Math.sin(tf * 2 + i) * 0.15; });
 
-    const npc2Z = 15 - ((t * 1.0) % 26);
-    npc2.group.position.set(4.6, 0, npc2Z);
-    npc2.group.rotation.y = Math.PI;
-    animateWalk(npc2, t, 9);
+  // background NPCs walk the sidewalks until the haunted-house cut, then park off-camera
+  if (t < bPorch.start) {
+    npc1.group.position.set(-4.6, 0, -19 + ((t * 0.95) % 24)); npc1.group.rotation.y = 0;
+    runLimbs(npc1, t, 10, 0.65); npc1.group.position.y = Math.abs(Math.sin(t * 10)) * 0.08;
+    npc2.group.position.set(4.6, 0, 15 - ((t * 1.0) % 26)); npc2.group.rotation.y = Math.PI;
+    runLimbs(npc2, t, 9, 0.65); npc2.group.position.y = Math.abs(Math.sin(t * 9)) * 0.08;
   } else {
     npc1.group.position.set(-4.6, 0, -24);
     npc2.group.position.set(4.6, 0, -24);
@@ -390,162 +544,138 @@ window.renderAtTime = (t) => {
   resetPose(hero);
   resetPose(friend);
 
-  // ACT 1 (0 - 11s): Town Intro & Hero's Tiny White Lie
-  if (t < 4.0) {
-    camera.position.set(0, 9.8 - t * 0.45, 13.5 - t * 0.85);
-    camera.lookAt(0, 2.2, -2.5);
-    hero.group.position.set(-1.3, 0, 1.5); hero.group.rotation.y = 0.25;
-    friend.group.position.set(1.2, 0, 1.5); friend.group.rotation.y = -0.35;
-    hero.headPivot.scale.setScalar(1.0);
-    friend.headPivot.scale.setScalar(1.0);
-    hero.drawFace('idle'); friend.drawFace('idle');
-  } else if (t < 11.0) {
-    const lt = t - 4.0;
-    camera.position.set(-1.3, 2.35, 5.6 - lt * 0.1);
-    camera.lookAt(-1.2, 2.6, 1.5);
-    hero.group.position.set(-1.3, 0, 1.5); hero.group.rotation.y = 0.2;
-    friend.group.position.set(1.2, 0, 1.5); friend.group.rotation.y = -0.45;
+  // who is speaking right now (mouths flap from the real voice timing)
+  const spk = lines.find((l) => t >= l.start && t < l.end);
+  const heroTalk = !!spk && spk.who === 'hero' && t < heroPop2;
+  const friendTalk = !!spk && spk.who === 'friend';
 
-    if (t < 6.8) {
-      hero.drawFace(Math.sin(t * 22) > 0 ? 'talk' : 'idle');
-      hero.rightArm.rotation.x = -1.1 + Math.sin(t * 10) * 0.35;
-      hero.headPivot.scale.setScalar(1.0);
-    } else {
-      const popT = Math.min((t - 6.8) * 2.5, 1);
-      hero.headPivot.scale.setScalar(1.0 + 0.35 * popT);
-      hero.drawFace('scared');
-      friend.drawFace('talk');
-      friend.rightArm.rotation.x = -1.3;
-    }
+  // head pops
+  hero.headPivot.scale.setScalar(popScale(heroPops, t));
+  friend.headPivot.scale.setScalar(popScale(friendPops, t));
+
+  const heroScared = (heroPops.length > 0 && t >= heroPops[0].t && t < heroPops[0].t + 2.4) || t >= heroPop2;
+  const friendScared = (friendPops.length > 0 && t >= friendPops[0].t && t < friendPops[0].t + 2.0) || t >= bGhost.start;
+  face(hero, heroTalk, heroScared, tf);
+  face(friend, friendTalk, friendScared, tf);
+  if (heroTalk) gesture(hero, tf);
+  if (friendTalk) gesture(friend, tf);
+
+  // ---------------- HERO ----------------
+  let hx = HERO0.x, hz = HERO0.z, hrot = 0.3, hWalking = false;
+  if (t >= bDare.start) {
+    hrot = lerp(0.3, 1.15, ease((t - bDare.start) / 0.8));
+    if (t < bDare.end + 0.4) { hero.rightArm.rotation.x = -1.55; hero.rightArm.rotation.z = -0.45; }
   }
-  // ACT 2 (11 - 24s): Friend Brags & Accepts the Haunted House Dare
-  else if (t < 24.0) {
-    const lt = t - 11.0;
-    hero.headPivot.scale.setScalar(1.35);
-    hero.group.position.set(-1.3, 0, 1.5); hero.group.rotation.y = 0.4;
-    friend.group.position.set(1.2, 0, 1.5); friend.group.rotation.y = -0.25;
-
-    if (t < 18.0) {
-      camera.position.set(1.3, 2.4, 5.8 - (lt * 0.08));
-      camera.lookAt(1.1, 2.6, 1.5);
-      friend.drawFace(Math.sin(t * 22) > 0 ? 'talk' : 'idle');
-      friend.rightArm.rotation.x = -1.4 + Math.sin(t * 11) * 0.4;
-      const fScale = t > 16.5 ? 1.0 + Math.min((t - 16.5) * 1.5, 0.35) : 1.0;
-      friend.headPivot.scale.setScalar(fScale);
-    } else {
-      camera.position.set(-2.3, 3.2, 6.6);
-      camera.lookAt(2.4, 2.6, -1.5);
-      friend.headPivot.scale.setScalar(1.35);
-      hero.drawFace('talk');
-      hero.rightArm.rotation.x = -1.55;
-      hero.rightArm.rotation.z = -0.45;
-      friend.group.rotation.y = 0.85;
-    }
+  if (t >= bRun.start) {
+    const k = clamp01((t - bRun.start) / 1.6);
+    hx = lerp(HERO0.x, HERO_WATCH.x, ease(k)); hz = lerp(HERO0.z, HERO_WATCH.z, ease(k));
+    hrot = lerp(1.15, heroWatchRot, ease(k * 2));
+    hWalking = k > 0 && k < 1;
   }
-  // ACT 3 (24 - 38s): Haunted House Porch & Giant Lie Inflation
-  else if (t < 38.0) {
-    const lt = t - 24.0;
-    hero.headPivot.scale.setScalar(1.35);
-    hero.group.position.set(-2.0, 0, 1.0); hero.group.rotation.y = 1.2;
-
-    if (t < 29.0) {
-      const walkProg = Math.min(lt / 4.8, 1);
-      const fx = 1.2 + walkProg * 5.0;
-      const fz = 1.5 - walkProg * 4.0;
-      friend.group.position.set(fx, 0, fz);
-      // Face exact diagonal walking angle toward Haunted House porch
-      friend.group.rotation.y = Math.atan2(5.0, -4.0);
-      animateWalk(friend, t, 9);
-      friend.headPivot.scale.setScalar(1.35);
-      camera.position.set(0.8, 3.3, 4.8);
-      camera.lookAt(fx, 2.5, fz);
-    } else {
-      friend.group.position.set(6.2, 0.35, -2.5);
-      friend.group.rotation.y = -Math.PI / 2;
-      camera.position.set(1.6, 3.0, 1.2);
-      camera.lookAt(6.2, 2.8, -2.5);
-
-      if (t < 33.8) {
-        friend.drawFace('scared');
-        friend.headPivot.scale.setScalar(1.35);
-        friend.group.position.x = 6.2 + Math.sin(t * 45) * 0.05;
-        friend.leftArm.rotation.x = -1.1; friend.rightArm.rotation.x = -1.1;
-      } else {
-        const inflateProg = Math.min((t - 33.8) / 1.4, 1);
-        friend.headPivot.scale.setScalar(1.35 + inflateProg * 0.95);
-        friend.drawFace(Math.sin(t * 24) > 0 ? 'talk' : 'scared');
-        friend.rightArm.rotation.x = -1.2 + Math.sin(t * 14) * 0.3;
-      }
-    }
+  if (t >= bStuck.start) {
+    const k = clamp01((t - bStuck.start) / Math.max(0.6, bStuck.end - bStuck.start + 0.4));
+    hx = lerp(HERO_WATCH.x, HERO_STAND.x, ease(k)); hz = lerp(HERO_WATCH.z, HERO_STAND.z, ease(k));
+    hrot = lerp(heroWatchRot, heroStandRot, ease(k * 2));
+    hWalking = k > 0 && k < 1;
   }
-  // ACT 4 (38 - 50s): Sprint Across Road & Doorway Crash
-  else if (t < 50.0) {
-    const lt = t - 38.0;
-    hero.headPivot.scale.setScalar(1.35);
-    hero.group.position.set(-2.6, 0, 1.2); hero.group.rotation.y = 2.4;
-    friend.headPivot.scale.setScalar(2.30);
-    friend.drawFace('scared');
-    friend.group.rotation.y = -Math.PI / 2;
+  if (t >= bLie4.start) hrot = lerp(heroStandRot, 0.5, ease((t - bLie4.start) / 0.5));   // turns to camera to lie
+  if (hWalking) runLimbs(hero, tf, 10, 0.65);
+  placeChar(hero, hx, hWalking ? Math.abs(Math.sin(tf * 10)) * 0.08 : 0, hz, hrot);
+  if (t >= heroPop2 && t < heroPop2 + 0.6) hero.headPivot.rotation.z = Math.sin(t * 60) * 0.08;  // tension before the burst
+  if (t >= heroPop2) { hero.leftArm.rotation.x = -2.4; hero.rightArm.rotation.x = -2.4; }
 
-    // Clean elevated road camera tracking Friend's sprint to Hero's porch
-    camera.position.set(2.4, 3.5, 2.6 - lt * 0.14);
-    camera.lookAt(-5.8, 2.6, -2.5);
+  // ---------------- FRIEND ----------------
+  let fx = FRIEND0.x, fz = FRIEND0.z, fy = 0, frot = -0.35, fMoving = false;
+  if (t >= bBrag.start) frot = -0.25;
+  if (t >= bDare.start) frot = lerp(-0.25, 0.85, ease((t - bDare.start) / 0.8));
 
-    const runProg = Math.min(lt / 4.5, 1);
-    const targetX = 6.2 - runProg * 12.3;
-    const isRunning = runProg < 1;
-
-    friend.group.position.set(targetX, isRunning ? Math.abs(Math.sin(lt * 18)) * 0.14 : 0.35, -2.5);
-    const swing = isRunning ? Math.sin(lt * 18) * 0.8 : Math.sin(lt * 14) * 0.25;
-    friend.leftLeg.rotation.x = swing; friend.rightLeg.rotation.x = -swing;
-    friend.leftArm.rotation.x = -swing; friend.rightArm.rotation.x = swing;
-    if (!isRunning) {
-      friend.headPivot.rotation.z = Math.sin(lt * 28) * 0.1;
-    }
+  if (t >= bPorch.start) {                              // walk to the haunted porch
+    const w0 = bPorch.start + 0.2, w1 = Math.max(w0 + 1, bPorch.end + 0.4);
+    const k = clamp01((t - w0) / (w1 - w0));
+    const dir = Math.atan2(PORCH_F.x - FRIEND0.x, PORCH_F.z - FRIEND0.z);
+    fx = lerp(FRIEND0.x, PORCH_F.x, k); fz = lerp(FRIEND0.z, PORCH_F.z, k);
+    frot = k < 1 ? lerp(0.85, dir, ease(k * 5)) : lerp(dir, FACE_CAM, ease((t - w1) / 0.4));
+    fMoving = k > 0 && k < 1;
+    if (fMoving) runLimbs(friend, tf, 9, 0.65);
   }
-  // ACT 5 (50 - 60s): Unobstructed Three-Quarter Punchline Shot
+  if (t >= booT) {                                      // ghost jump-scare
+    const dt = t - booT;
+    if (dt < 0.45) fy = Math.sin((dt / 0.45) * Math.PI) * 0.9;
+    if (dt < 1.6) { friend.leftArm.rotation.x = -2.6; friend.rightArm.rotation.x = -2.6; }
+  }
+  if (t >= booT + 0.45 && t < runStart - 0.3) {         // trembling in fear
+    fx += Math.sin(tf * 40) * 0.03;
+    friend.leftArm.rotation.x = -1.1; friend.rightArm.rotation.x = -1.1;
+  }
+  if (t >= runStart - 0.3 && t < bonkT) {               // sprint across the road
+    const k = clamp01((t - runStart) / Math.max(0.5, bonkT - runStart));
+    fx = lerp(PORCH_F.x, DOOR_F.x, k); fz = PORCH_F.z;
+    frot = lerp(FACE_CAM, -Math.PI / 2, ease((t - (runStart - 0.3)) / 0.3));
+    fMoving = k > 0 && k < 1;
+    if (fMoving) { runLimbs(friend, tf, 18, 0.8); fy = Math.abs(Math.sin(tf * 18)) * 0.14; }
+  }
+  if (t >= bonkT) {                                     // BONK: wedged in the doorway
+    const dt = t - bonkT;
+    fx = DOOR_F.x + Math.exp(-dt * 6) * Math.sin(dt * 30) * 0.18; fz = DOOR_F.z; fy = 0.35;
+    frot = lerp(-Math.PI / 2, 0.65, ease((dt - 0.25) / 0.7));
+    friend.leftLeg.rotation.x = Math.sin(tf * 14) * 0.5; friend.rightLeg.rotation.x = -Math.sin(tf * 14) * 0.5;
+    friend.leftArm.rotation.x = -2.4 + Math.sin(tf * 12) * 0.3;
+    if (!friendTalk) friend.rightArm.rotation.x = -2.4 - Math.sin(tf * 12) * 0.3;
+    friend.headPivot.rotation.z = Math.sin(tf * 24) * 0.06;
+  }
+  placeChar(friend, fx, fy, fz, frot);
+
+  // ---------------- GHOST ----------------
+  const gdt = t - booT;
+  if (gdt > 0 && gdt < 3.4) {
+    const k = ease(gdt / 0.8);
+    const s = gdt < 0.6 ? easeOutBack(gdt / 0.6) : (gdt > 2.7 ? 1 - ease((gdt - 2.7) / 0.7) : 1);
+    const gx = lerp(6.7, 4.4, k), gz = lerp(-2.4, 0.6, k);
+    ghost.visible = true;
+    ghost.position.set(gx, lerp(0.6, 1.3, k) + Math.sin(t * 5) * 0.12, gz);
+    ghost.rotation.y = Math.atan2(3.6 - gx, 3.8 - gz);
+    ghost.scale.setScalar(Math.max(0.001, s));
+  } else {
+    ghost.visible = false;
+  }
+
+  // ---------------- EXPLODING HEAD ENDING ----------------
+  const cdt = tf - (heroPop2 + 0.6);
+  if (cdt > 0) {
+    confetti.visible = true;
+    const ox = HERO_STAND.x, oy = 2.58 + 0.43 * 3.5, oz = HERO_STAND.z;
+    confetti.children.forEach((m, i) => {
+      const c = confettiData[i];
+      m.position.set(ox + c.vx * cdt, oy + c.vy * cdt - 4.5 * cdt * cdt, oz + c.vz * cdt);
+      m.rotation.set(cdt * c.spin, cdt * c.spin * 0.7, 0);
+    });
+  } else {
+    confetti.visible = false;
+  }
+  const fl = t - (heroPop2 + 0.55);
+  flashEl.style.opacity = fl >= 0 ? String(Math.max(0, 1 - fl / 0.45)) : '0';
+
+  // ---------------- CAMERA ----------------
+  let C;
+  const lt = (b) => t - b.start;
+  if (t < bLie1.start) C = [0, 9.8 - t * 0.45, 13.5 - t * 0.85, 0, 2.2, -2.5];
+  else if (t < bBrag.start) C = [-1.3, 2.35, 5.6 - lt(bLie1) * 0.1, -1.2, 2.6, 1.5];
+  else if (t < bDare.start) C = [1.3, 2.5, 6.2 - lt(bBrag) * 0.08, 1.1, 2.9, 1.5];
+  else if (t < bPorch.start) C = [0, 3.0, 9.8 - lt(bDare) * 0.12, 0, 3.0, 1.5];
+  else if (t < bGhost.start) C = [fx - 2.4, 3.2, fz + 5.2, fx + 0.6, 2.6, fz];
+  else if (t < bLie3.start) C = [3.6, 3.0, 3.8 - lt(bGhost) * 0.1, 5.4, 3.0, -2.3];
+  else if (t < bonkT) C = mix(LIE3_CAM, chaseCam(fx), ease((t - (runStart - 0.4)) / 0.7));
+  else if (t < bStuck.start) C = mix(chaseCam(DOOR_F.x), STUCK_CAM, ease((t - bonkT) / 1.3));
+  else if (t < bLie4.start) C = [STUCK_CAM[0] - lt(bStuck) * 0.02, STUCK_CAM[1], STUCK_CAM[2] - lt(bStuck) * 0.08, STUCK_CAM[3], STUCK_CAM[4], STUCK_CAM[5]];
   else {
-    const lt = t - 50.0;
-    // Friend wedged in doorway looking toward camera/Hero
-    friend.group.position.set(-6.1, 0.35, -2.5);
-    friend.group.rotation.y = 0.65;
-    friend.headPivot.scale.setScalar(2.30);
-    friend.headPivot.rotation.z = Math.sin(lt * 12) * 0.05;
-
-    // Clean unobstructed camera from front-right of porch
-    camera.position.set(-1.6, 2.8, -5.6);
-    camera.lookAt(-5.2, 2.6, -2.0);
-
-    if (t < 53.0) {
-      const walkProg = Math.min(lt / 3.0, 1);
-      const hx = -2.6 - walkProg * 1.6;
-      const hz = 1.2 - walkProg * 2.1;
-      hero.group.position.set(hx, 0, hz);
-      hero.group.rotation.y = Math.atan2(-1.6, -2.1);
-      animateWalk(hero, t, 10);
-      hero.headPivot.scale.setScalar(1.35);
-    } else {
-      // Hero stands to the side of porch facing Friend & camera clearly
-      hero.group.position.set(-4.2, 0, -0.9);
-      hero.group.rotation.y = -2.35;
-
-      if (t < 55.8) {
-        friend.drawFace(Math.sin(t * 22) > 0 ? 'talk' : 'scared');
-        hero.drawFace('idle');
-        hero.headPivot.scale.setScalar(1.35);
-      } else if (t < 56.8) {
-        friend.drawFace('scared');
-        hero.drawFace(Math.sin(t * 24) > 0 ? 'talk' : 'idle');
-        hero.rightArm.rotation.x = -1.1;
-        hero.headPivot.scale.setScalar(1.35);
-      } else {
-        const finalPop = Math.min((t - 56.8) * 2.2, 1);
-        hero.headPivot.scale.setScalar(1.35 + finalPop * 0.95);
-        hero.drawFace('scared');
-        friend.drawFace('scared');
-      }
-    }
+    const base = mix(STUCK_CAM, FINAL_CAM, ease(lt(bLie4) / 0.9));
+    C = [base[0], base[1], base[2] - lt(bLie4) * 0.1, base[3], base[4], base[5]];
   }
+
+  let sh = shake(t, booT, 0.14, 0.8) + shake(t, bonkT, 0.26, 1.0);
+  heroPops.concat(friendPops).forEach((p) => { sh += shake(t, p.t, 0.07, 0.7); });
+  camera.position.set(C[0] + Math.sin(t * 61) * sh, C[1] + Math.cos(t * 53) * sh, C[2]);
+  camera.lookAt(C[3], C[4], C[5]);
 
   renderer.render(scene, camera);
 };
