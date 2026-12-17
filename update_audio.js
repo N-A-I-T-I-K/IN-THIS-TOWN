@@ -4,7 +4,7 @@
 // scene.js reads timeline.json, so captions + motion always match the voice.
 
 const { MsEdgeTTS, OUTPUT_FORMAT } = require('msedge-tts');
-const { execSync } = require('child_process');
+const { execSync, execFileSync } = require('child_process');
 const fs = require('fs');
 
 // ---------- SETTINGS ----------
@@ -184,21 +184,27 @@ function mixAudio(total, events) {
     labels.push('[fx' + i + ']');
   });
   parts.push(labels.join('') + 'amix=inputs=' + labels.length + ':duration=longest:normalize=0[out]');
-  fs.writeFileSync('mix_filter.txt', parts.join(';'));
 
-  const inputs = LINES.map((L, i) => '-i clip_' + i + '.mp3').join(' ');
-  sh('ffmpeg -y ' + inputs + ' -filter_complex_script mix_filter.txt -map "[out]" -t ' +
-     total.toFixed(2) + ' -c:a libmp3lame -q:a 2 final_audio.mp3');
+  const args = ['-y'];
+  LINES.forEach((L, i) => args.push('-i', 'clip_' + i + '.mp3'));
+  args.push('-filter_complex', parts.join(';'), '-map', '[out]', '-t', total.toFixed(2),
+    '-c:a', 'libmp3lame', '-q:a', '2', 'final_audio.mp3');
+  execFileSync('ffmpeg', args, { stdio: 'pipe' });
+  const got = duration('final_audio.mp3');
+  if (Math.abs(got - total) > 0.1) {
+    throw new Error('final_audio.mp3 is ' + got.toFixed(2) + 's but timeline total is ' + total.toFixed(2) + 's');
+  }
 }
 
 // ---------- RUN ----------
 (async () => {
   await makeClips();
   const tl = buildTimeline();
-  mixAudio(tl.total, tl.events);
+  const total = Number(tl.total.toFixed(3));
+  mixAudio(total, tl.events);
 
   const out = {
-    total: Number(tl.total.toFixed(3)),
+    total: total,
     lines: LINES.map((L, i) => ({
       id: i, beat: L.beat, who: L.who, text: L.text, html: L.html,
       start: Number(L.start.toFixed(3)), end: Number(L.end.toFixed(3)),
@@ -213,7 +219,6 @@ function mixAudio(total, events) {
   LINES.forEach((L, i) => {
     try { fs.unlinkSync('clip_' + i + '.mp3'); } catch (e) { /* ignore */ }
   });
-  try { fs.unlinkSync('mix_filter.txt'); } catch (e) { /* ignore */ }
   console.log('Done. total ' + out.total + 's, pause between lines ' + tl.gap.toFixed(2) + 's');
   console.log('Wrote final_audio.mp3 + timeline.json');
 })();

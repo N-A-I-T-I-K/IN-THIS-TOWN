@@ -417,7 +417,7 @@ const bonkT = evs('bonk').length ? evs('bonk')[0].t : bCrash.start + 1.9;
 const booT = evs('boo').length ? evs('boo')[0].t : bGhost.start + 1.1;
 const heroPop2 = heroPops.length > 1 ? heroPops[1].t : bLie4.start + 1.6;
 const freezeT = heroPop2 + 1.3;                       // freeze-frame ending starts here
-const runStart = Math.max(bRun.start + 0.4, bonkT - 4.6);
+const runStart = bRun.start;                           // sprint starts exactly when the line starts
 
 // ---------- small helpers ----------
 const clamp01 = (x) => Math.min(1, Math.max(0, x));
@@ -603,14 +603,14 @@ window.renderAtTime = (t) => {
     if (dt < 0.45) fy = Math.sin((dt / 0.45) * Math.PI) * 0.9;
     if (dt < 1.6) { friend.leftArm.rotation.x = -2.6; friend.rightArm.rotation.x = -2.6; }
   }
-  if (t >= booT + 0.45 && t < runStart - 0.3) {         // trembling in fear
+  if (t >= booT + 0.45 && t < runStart) {               // trembling in fear
     fx += Math.sin(tf * 40) * 0.03;
     friend.leftArm.rotation.x = -1.1; friend.rightArm.rotation.x = -1.1;
   }
-  if (t >= runStart - 0.3 && t < bonkT) {               // sprint across the road
+  if (t >= runStart && t < bonkT) {                     // sprint across the road
     const k = clamp01((t - runStart) / Math.max(0.5, bonkT - runStart));
     fx = lerp(PORCH_F.x, DOOR_F.x, k); fz = PORCH_F.z;
-    frot = lerp(FACE_CAM, -Math.PI / 2, ease((t - (runStart - 0.3)) / 0.3));
+    frot = lerp(FACE_CAM, -Math.PI / 2, ease((t - runStart) / 0.3));
     fMoving = k > 0 && k < 1;
     if (fMoving) { runLimbs(friend, tf, 18, 0.8); fy = Math.abs(Math.sin(tf * 18)) * 0.14; }
   }

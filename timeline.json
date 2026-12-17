@@ -1,0 +1,187 @@
+{
+  "total": 60,
+  "lines": [
+    {
+      "id": 0,
+      "beat": "intro",
+      "who": "hero",
+      "text": "In this town, every lie makes your head grow.",
+      "html": "IN THIS TOWN, EVERY <span style=\"color:#FFE600\">LIE</span> MAKES YOUR HEAD GROW",
+      "start": 0.4,
+      "end": 3.151,
+      "capEnd": 4.745
+    },
+    {
+      "id": 1,
+      "beat": "lie1",
+      "who": "hero",
+      "text": "I totally ate all my broccoli today!",
+      "html": "\"I TOTALLY ATE ALL MY <span style=\"color:#FFE600\">BROCCOLI</span> TODAY!\"",
+      "start": 4.745,
+      "end": 7.111,
+      "capEnd": 9.905
+    },
+    {
+      "id": 2,
+      "beat": "brag",
+      "who": "friend",
+      "text": "I'm the bravest player in all of Roblox!",
+      "html": "\"I'M THE <span style=\"color:#FFE600\">BRAVEST</span> PLAYER IN ALL OF ROBLOX!\"",
+      "start": 9.905,
+      "end": 13.112,
+      "capEnd": 15.705
+    },
+    {
+      "id": 3,
+      "beat": "dare",
+      "who": "hero",
+      "text": "Oh yeah? Then go knock on the haunted house!",
+      "html": "THEN GO KNOCK ON THE <span style=\"color:#FFE600\">HAUNTED HOUSE</span>!",
+      "start": 15.705,
+      "end": 18.601,
+      "capEnd": 20.195
+    },
+    {
+      "id": 4,
+      "beat": "porch",
+      "who": "hero",
+      "text": "So he crept up to the creepy porch.",
+      "html": "SO HE CREPT UP TO THE <span style=\"color:#FFE600\">CREEPY</span> PORCH",
+      "start": 20.195,
+      "end": 22.468,
+      "capEnd": 24.061
+    },
+    {
+      "id": 5,
+      "beat": "ghost",
+      "who": "friend",
+      "text": "Wait... what was that?!",
+      "html": "\"WAIT... WHAT WAS <span style=\"color:#FFE600\">THAT</span>?!\"",
+      "start": 24.061,
+      "end": 26.401,
+      "capEnd": 28.995
+    },
+    {
+      "id": 6,
+      "beat": "lie3",
+      "who": "friend",
+      "text": "I'm not scared! That was just a bug!",
+      "html": "\"I'M NOT <span style=\"color:#FFE600\">SCARED</span>! THAT WAS JUST A BUG!\"",
+      "start": 28.995,
+      "end": 33.109,
+      "capEnd": 36.103
+    },
+    {
+      "id": 7,
+      "beat": "run",
+      "who": "hero",
+      "text": "He sprinted back across the street...",
+      "html": "HE <span style=\"color:#FFE600\">SPRINTED</span> BACK ACROSS THE STREET...",
+      "start": 36.103,
+      "end": 38.638,
+      "capEnd": 40.232
+    },
+    {
+      "id": 8,
+      "beat": "crash",
+      "who": "hero",
+      "text": "...and slammed right into my door!",
+      "html": "...AND <span style=\"color:#FFE600\">SLAMMED</span> RIGHT INTO MY DOOR!",
+      "start": 40.232,
+      "end": 42.151,
+      "capEnd": 45.344
+    },
+    {
+      "id": 9,
+      "beat": "stuck",
+      "who": "friend",
+      "text": "Bro... does my head look big?!",
+      "html": "\"BRO... DOES MY HEAD LOOK <span style=\"color:#FFE600\">BIG</span>?!\"",
+      "start": 45.344,
+      "end": 49.051,
+      "capEnd": 50.645
+    },
+    {
+      "id": 10,
+      "beat": "lie4",
+      "who": "hero",
+      "text": "Nah bro, totally normal!",
+      "html": "\"NAH BRO, <span style=\"color:#FFE600\">TOTALLY</span> NORMAL!\"",
+      "start": 50.645,
+      "end": 52.604,
+      "capEnd": 55.998
+    },
+    {
+      "id": 11,
+      "beat": "outro",
+      "who": "hero",
+      "text": "Moral of the story: never lie in this town.",
+      "html": "NEVER <span style=\"color:#FFE600\">LIE</span> IN THIS TOWN",
+      "start": 55.998,
+      "end": 58.8,
+      "capEnd": 60
+    }
+  ],
+  "events": [
+    {
+      "type": "pop",
+      "t": 6.745,
+      "who": "hero",
+      "scale": 2
+    },
+    {
+      "type": "whoosh",
+      "t": 9.785,
+      "who": null,
+      "scale": null
+    },
+    {
+      "type": "pop",
+      "t": 12.305,
+      "who": "friend",
+      "scale": 2.2
+    },
+    {
+      "type": "whoosh",
+      "t": 20.075,
+      "who": null,
+      "scale": null
+    },
+    {
+      "type": "boo",
+      "t": 25.161,
+      "who": "ghost",
+      "scale": null
+    },
+    {
+      "type": "pop",
+      "t": 31.595,
+      "who": "friend",
+      "scale": 3.2
+    },
+    {
+      "type": "whoosh",
+      "t": 35.983,
+      "who": null,
+      "scale": null
+    },
+    {
+      "type": "bonk",
+      "t": 42.132,
+      "who": "friend",
+      "scale": null
+    },
+    {
+      "type": "whoosh",
+      "t": 45.224,
+      "who": null,
+      "scale": null
+    },
+    {
+      "type": "pop",
+      "t": 52.245,
+      "who": "hero",
+      "scale": 3.5
+    }
+  ]
+}

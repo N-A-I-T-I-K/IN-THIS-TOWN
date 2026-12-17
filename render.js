@@ -5,6 +5,10 @@ const fs = require('fs');
 const os = require('os');
 const path = require('path');
 
+function probeDuration(file) {
+  return parseFloat(execSync(`ffprobe -v error -show_entries format=duration -of csv=p=0 "${file}"`, { encoding: 'utf8' }).trim());
+}
+
 (async () => {
   const isDraft = process.env.DRAFT === '1';
   const fps = isDraft ? 12 : 24;
@@ -76,7 +80,28 @@ const path = require('path');
   await Promise.all(Array.from({ length: workers }, (_, id) => worker(id)));
   server.close();
 
-  const audioFile = fs.existsSync('final_audio.mp3') ? 'final_audio.mp3' : 'voiceover.mp3';
+  // fail loudly if any frame is missing (ffmpeg would silently stop at the first gap)
+  const missing = [];
+  for (let i = 0; i < totalFrames; i++) {
+    if (!fs.existsSync(path.join(framesDir, 'frame_' + String(i).padStart(5, '0') + '.jpg'))) missing.push(i);
+  }
+  if (missing.length) {
+    console.error(`ERROR: ${missing.length}/${totalFrames} frames missing (first: frame_${String(missing[0]).padStart(5, '0')}.jpg). Aborting before ffmpeg.`);
+    process.exit(1);
+  }
+
+  // the audio must be the mix built from the same timeline.json (never silently fall back to voiceover.mp3)
+  const audioFile = 'final_audio.mp3';
+  if (!fs.existsSync(audioFile)) {
+    console.error('ERROR: final_audio.mp3 missing. Run: node update_audio.js');
+    process.exit(1);
+  }
+  const audioDur = probeDuration(audioFile);
+  if (Math.abs(audioDur - duration) > Math.max(0.1, 2 / fps)) {
+    console.error(`ERROR: final_audio.mp3 is ${audioDur.toFixed(3)}s but timeline.json total is ${duration.toFixed(3)}s. Stale audio - run: node update_audio.js`);
+    process.exit(1);
+  }
+
   const prefix = isDraft ? 'draft_60s_' : 'polished_60s_';
   const outName = prefix + Date.now() + '.mp4';
   execSync(`ffmpeg -y -framerate ${fps} -i "${path.join(framesDir, 'frame_%05d.jpg')}" -i ${audioFile} -c:v libx264 -preset veryfast -pix_fmt yuv420p -crf 20 -c:a aac -shortest ${outName}`, { stdio: 'inherit' });
