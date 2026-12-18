@@ -8,16 +8,18 @@ const { execSync, execFileSync } = require('child_process');
 const fs = require('fs');
 
 // ---------- SETTINGS ----------
-const TARGET = 60;              // wanted video length in seconds
+const TARGET = Number(process.env.TARGET ?? 60);              // wanted video length in seconds
 const LEAD = 0.4;               // silence before first line
 const TAIL = 1.2;               // silence after last line
 const MIN_GAP = 0.25;           // smallest pause between lines
-const MAX_GAP = 1.6;            // biggest pause between lines
-const SPEED = 1.0;              // overall voice speed (raise to talk faster)
-const HERO_VOICE = 'en-US-AndrewNeural';
-const FRIEND_VOICE = 'en-US-GuyNeural';
-const HERO_SEMIS = 3.8;         // pitch shift in semitones
-const FRIEND_SEMIS = 5.5;
+const MAX_GAP = Number(process.env.MAX_GAP ?? 1.6);            // biggest pause between lines
+const SPEED = Number(process.env.SPEED ?? 1.0);              // overall voice speed (raise to talk faster)
+const HERO_VOICE = process.env.HERO_VOICE ?? 'en-US-AndrewNeural';
+const FRIEND_VOICE = process.env.FRIEND_VOICE ?? 'en-US-GuyNeural';
+const HERO_SEMIS = Number(process.env.HERO_SEMIS ?? 3.8);         // pitch shift in semitones
+const FRIEND_SEMIS = Number(process.env.FRIEND_SEMIS ?? 5.5);
+const TREBLE = Number(process.env.TREBLE ?? 0);
+const BGM_VOL = Number(process.env.BGM_VOL ?? 0.22);
 
 // ---------- SCRIPT ----------
 // who: hero | friend   cut: camera cut (whoosh)   hold: extra pause after line
@@ -34,13 +36,13 @@ LINES.push({
   beat: 'lie1', who: 'hero', hold: 1.2,
   text: 'I totally ate all my broccoli today!',
   html: '"I TOTALLY ATE ALL MY ' + Y('BROCCOLI') + ' TODAY!"',
-  fx: new Array({ type: 'pop', at: 2.0, who: 'hero', scale: 2.0 })
+  fx: new Array({ type: 'pop', on: 'broccoli', who: 'hero', scale: 2.0 })
 });
 LINES.push({
   beat: 'brag', who: 'friend', cut: true, hold: 1.0,
   text: "I'm the bravest player in all of Roblox!",
   html: '"I\'M THE ' + Y('BRAVEST') + ' PLAYER IN ALL OF ROBLOX!"',
-  fx: new Array({ type: 'pop', at: 2.4, who: 'friend', scale: 2.2 })
+  fx: new Array({ type: 'pop', on: 'Roblox', who: 'friend', scale: 2.2 })
 });
 LINES.push({
   beat: 'dare', who: 'hero',
@@ -56,13 +58,13 @@ LINES.push({
   beat: 'ghost', who: 'friend', hold: 1.0,
   text: 'Wait... what was that?!',
   html: '"WAIT... WHAT WAS ' + Y('THAT') + '?!"',
-  fx: new Array({ type: 'boo', at: 1.1, who: 'ghost' })
+  fx: new Array({ type: 'boo', on: 'that', who: 'ghost' })
 });
 LINES.push({
   beat: 'lie3', who: 'friend', hold: 1.4,
   text: "I'm not scared! That was just a bug!",
   html: '"I\'M NOT ' + Y('SCARED') + '! THAT WAS JUST A BUG!"',
-  fx: new Array({ type: 'pop', at: 2.6, who: 'friend', scale: 3.2 })
+  fx: new Array({ type: 'pop', on: 'bug', who: 'friend', scale: 3.2 })
 });
 LINES.push({
   beat: 'run', who: 'hero', cut: true,
@@ -73,7 +75,7 @@ LINES.push({
   beat: 'crash', who: 'hero', hold: 1.6,
   text: '...and slammed right into my door!',
   html: '...AND ' + Y('SLAMMED') + ' RIGHT INTO MY DOOR!',
-  fx: new Array({ type: 'bonk', at: 1.9, who: 'friend' })
+  fx: new Array({ type: 'bonk', on: 'door', who: 'friend' })
 });
 LINES.push({
   beat: 'stuck', who: 'friend', cut: true,
@@ -84,7 +86,7 @@ LINES.push({
   beat: 'lie4', who: 'hero', hold: 1.8,
   text: 'Nah bro, totally normal!',
   html: '"NAH BRO, ' + Y('TOTALLY') + ' NORMAL!"',
-  fx: new Array({ type: 'pop', at: 1.6, who: 'hero', scale: 3.5 })
+  fx: new Array({ type: 'pop', on: 'normal', who: 'hero', scale: 3.5 })
 });
 LINES.push({
   beat: 'outro', who: 'hero',
@@ -107,8 +109,9 @@ async function synth(tts, voice, text, outFile) {
 function tune(inFile, outFile, semis) {
   const pitch = Math.pow(2, semis / 12);
   const tempo = SPEED / pitch;
-  sh('ffmpeg -y -i "' + inFile + '" -af "asetrate=24000*' + pitch.toFixed(4) +
-     ',aresample=24000,atempo=' + tempo.toFixed(4) + '" "' + outFile + '"');
+  let af = 'asetrate=24000*' + pitch.toFixed(4) + ',aresample=24000,atempo=' + tempo.toFixed(4);
+  if (TREBLE !== 0) af += ',treble=g=' + TREBLE + ':f=3000';
+  sh('ffmpeg -y -i "' + inFile + '" -af "' + af + '" "' + outFile + '"');
 }
 
 function duration(file) {
@@ -146,8 +149,10 @@ function buildTimeline() {
   LINES.forEach((L, i) => {
     L.start = cursor;
     L.end = cursor + L.dur;
+    L.words = W.estimateWords(L.text, L.start, L.end);
     if (L.cut && i > 0) events.push({ type: 'whoosh', t: Math.max(0, L.start - 0.12) });
     (L.fx || new Array()).forEach((f) => {
+      if (f.on) f.at = W.wordStart(L.words, f.on) - L.start + 0.03;
       events.push({ type: f.type, t: L.start + f.at, who: f.who, scale: f.scale });
     });
     cursor = L.end + (L.hold || 0) + gap;
@@ -167,16 +172,25 @@ const SFX = {
   bonk: "aevalsrc='0.75*sin(2*PI*(115-65*t)*t)*exp(-6.5*t)':d=0.45",
   boo: "aevalsrc='0.5*sin(2*PI*(520-320*t)*t)*exp(-4.5*t)':d=0.5"
 };
+const W = require('./extras/words.js');
+Object.assign(SFX, require('./extras/sfx_extra.js'));
 
 function mixAudio(total, events) {
+  const hasBgm = fs.existsSync('bgm.mp3');
+  const bgmIdx = LINES.length;
   const parts = new Array();
   const labels = new Array();
   LINES.forEach((L, i) => {
     parts.push('[' + i + ':a]volume=1.55,adelay=' + ms(L.start) + ':all=1[v' + i + ']');
     labels.push('[v' + i + ']');
   });
-  parts.push("aevalsrc='0.06*sin(2*PI*330*t)*exp(-8*mod(t,0.5))+0.04*sin(2*PI*495*t)*exp(-10*mod(t+0.25,0.5))':d=" +
-             total.toFixed(2) + '[bgm]');
+  if (hasBgm) {
+    parts.push('[' + bgmIdx + ':a]volume=' + BGM_VOL + ',atrim=0:' + total.toFixed(2) +
+               ',afade=t=in:d=0.5,afade=t=out:st=' + (total - 1.5).toFixed(2) + ':d=1.5[bgm]');
+  } else {
+    parts.push("aevalsrc='0.06*sin(2*PI*330*t)*exp(-8*mod(t,0.5))+0.04*sin(2*PI*495*t)*exp(-10*mod(t+0.25,0.5))':d=" +
+               total.toFixed(2) + '[bgm]');
+  }
   labels.push('[bgm]');
   events.forEach((e, i) => {
     if (!SFX[e.type]) return;
@@ -187,6 +201,7 @@ function mixAudio(total, events) {
 
   const args = ['-y'];
   LINES.forEach((L, i) => args.push('-i', 'clip_' + i + '.mp3'));
+  if (hasBgm) args.push('-stream_loop', '-1', '-i', 'bgm.mp3');
   args.push('-filter_complex', parts.join(';'), '-map', '[out]', '-t', total.toFixed(2),
     '-c:a', 'libmp3lame', '-q:a', '2', 'final_audio.mp3');
   execFileSync('ffmpeg', args, { stdio: 'pipe' });
@@ -198,6 +213,9 @@ function mixAudio(total, events) {
 
 // ---------- RUN ----------
 (async () => {
+  console.log('Hero: ' + HERO_VOICE + ' semis=' + HERO_SEMIS + ' speed=' + SPEED + ' treble=' + TREBLE +
+    ' | Friend: ' + FRIEND_VOICE + ' semis=' + FRIEND_SEMIS +
+    ' | bgm: ' + (fs.existsSync('bgm.mp3') ? 'bgm.mp3' : 'marimba'));
   await makeClips();
   const tl = buildTimeline();
   const total = Number(tl.total.toFixed(3));
@@ -214,6 +232,7 @@ function mixAudio(total, events) {
       type: e.type, t: Number(e.t.toFixed(3)), who: e.who || null, scale: e.scale || null
     }))
   };
+  W.addWordsAndCaps(out);
   fs.writeFileSync('timeline.json', JSON.stringify(out, null, 2));
 
   LINES.forEach((L, i) => {

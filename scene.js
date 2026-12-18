@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { makeCaptions } from './extras/captions.js';
 
 const scene = new THREE.Scene();
 scene.fog = new THREE.FogExp2(0xFFD6A5, 0.011);
@@ -401,6 +402,7 @@ try {
   timeline = { total: 60, lines: [], events: [] };
 }
 const lines = timeline.lines;
+const drawCaps = (timeline.caps && timeline.caps.length) ? makeCaptions(subEl, timeline.caps) : null;
 const EV = timeline.events || [];
 window.videoDuration = timeline.total;
 
@@ -524,8 +526,10 @@ window.setRenderSize = (w, h) => { renderer.setSize(w, h); camera.aspect = w / h
 window.renderAtTime = (t) => {
   const tf = Math.min(t, freezeT);                       // animation clock (stops at the freeze-frame)
 
-  const act = lines.find((l) => t >= l.start && t < l.capEnd);
-  subEl.innerHTML = act ? act.html : '';
+  if (drawCaps) drawCaps(t); else {
+    const act = lines.find((l) => t >= l.start && t < l.capEnd);
+    subEl.innerHTML = act ? act.html : '';
+  }
 
   clouds.forEach((c, i) => { c.position.x = c.userData.bx + Math.sin(tf * 0.5 + i) * 0.6; });
   motes.forEach((m, i) => { m.position.y = m.userData.by + Math.sin(tf * 2 + i) * 0.15; });
