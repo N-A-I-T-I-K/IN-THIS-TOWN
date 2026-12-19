@@ -11,8 +11,11 @@ const fs = require('fs');
 const TARGET = Number(process.env.TARGET ?? 60);              // wanted video length in seconds
 const LEAD = 0.4;               // silence before first line
 const TAIL = 1.2;               // silence after last line
-const MIN_GAP = 0.25;           // smallest pause between lines
+const MIN_GAP = Number(process.env.MIN_GAP ?? 0.25);           // smallest pause between lines
 const MAX_GAP = Number(process.env.MAX_GAP ?? 1.6);            // biggest pause between lines
+const HOLD_SCALE = Number(process.env.HOLD_SCALE ?? 1);        // multiplies every line's hold
+const KEEP_PUNCT = process.env.KEEP_PUNCT ?? '0';              // '1' = speak , ; : . ... as written
+const TRIM = process.env.TRIM ?? '1';                          // '1' = trim leading/trailing silence
 const SPEED = Number(process.env.SPEED ?? 1.0);              // overall voice speed (raise to talk faster)
 const HERO_VOICE = process.env.HERO_VOICE ?? 'en-US-AndrewNeural';
 const FRIEND_VOICE = process.env.FRIEND_VOICE ?? 'en-US-GuyNeural';
@@ -32,39 +35,69 @@ LINES.push({
   text: 'In this town, every lie makes your head grow.',
   html: 'IN THIS TOWN, EVERY ' + Y('LIE') + ' MAKES YOUR HEAD GROW'
 });
+LINES.push({                                                                   // NEW
+  beat: 'rule', who: 'hero',
+  text: 'And I mean that literally, just ask my friend Jake.',
+  html: 'AND I MEAN THAT ' + Y('LITERALLY') + ', JUST ASK MY FRIEND JAKE'
+});
 LINES.push({
   beat: 'lie1', who: 'hero', hold: 1.2,
   text: 'I totally ate all my broccoli today!',
   html: '"I TOTALLY ATE ALL MY ' + Y('BROCCOLI') + ' TODAY!"',
-  fx: new Array({ type: 'pop', on: 'broccoli', who: 'hero', scale: 2.0 })
+  fx: new Array({ type: 'pop', on: 'broccoli', at: 2.0, who: 'hero', scale: 2.0 })
+});
+LINES.push({                                                                   // NEW
+  beat: 'react', who: 'friend',
+  text: 'Dude, your head just got huge!',
+  html: '"DUDE, YOUR HEAD JUST GOT ' + Y('HUGE') + '!"'
 });
 LINES.push({
   beat: 'brag', who: 'friend', cut: true, hold: 1.0,
-  text: "I'm the bravest player in all of Roblox!",
-  html: '"I\'M THE ' + Y('BRAVEST') + ' PLAYER IN ALL OF ROBLOX!"',
-  fx: new Array({ type: 'pop', on: 'Roblox', who: 'friend', scale: 2.2 })
+  text: "Well, I'm the bravest player in all of Roblox!",
+  html: '"WELL, I\'M THE ' + Y('BRAVEST') + ' PLAYER IN ALL OF ROBLOX!"',
+  fx: new Array({ type: 'pop', on: 'Roblox', at: 2.4, who: 'friend', scale: 2.2 })
 });
 LINES.push({
   beat: 'dare', who: 'hero',
   text: 'Oh yeah? Then go knock on the haunted house!',
   html: 'THEN GO KNOCK ON THE ' + Y('HAUNTED HOUSE') + '!'
 });
+LINES.push({                                                                   // NEW
+  beat: 'accept', who: 'friend',
+  text: 'Pfft, easy. Watch and learn.',
+  html: '"PFFT, EASY. WATCH AND ' + Y('LEARN') + '."'
+});
 LINES.push({
   beat: 'porch', who: 'hero', cut: true,
   text: 'So he crept up to the creepy porch.',
   html: 'SO HE CREPT UP TO THE ' + Y('CREEPY') + ' PORCH'
 });
+LINES.push({                                                                   // NEW
+  beat: 'porch2', who: 'hero',
+  text: 'Every step made the floor creak louder.',
+  html: 'EVERY STEP MADE THE FLOOR ' + Y('CREAK') + ' LOUDER'
+});
 LINES.push({
   beat: 'ghost', who: 'friend', hold: 1.0,
   text: 'Wait... what was that?!',
   html: '"WAIT... WHAT WAS ' + Y('THAT') + '?!"',
-  fx: new Array({ type: 'boo', on: 'that', who: 'ghost' })
+  fx: new Array({ type: 'boo', on: 'that', at: 1.1, who: 'ghost' })
+});
+LINES.push({                                                                   // NEW
+  beat: 'ghost2', who: 'hero',
+  text: 'A real ghost popped out of the door!',
+  html: 'A REAL ' + Y('GHOST') + ' POPPED OUT OF THE DOOR!'
 });
 LINES.push({
   beat: 'lie3', who: 'friend', hold: 1.4,
   text: "I'm not scared! That was just a bug!",
   html: '"I\'M NOT ' + Y('SCARED') + '! THAT WAS JUST A BUG!"',
-  fx: new Array({ type: 'pop', on: 'bug', who: 'friend', scale: 3.2 })
+  fx: new Array({ type: 'pop', on: 'bug', at: 2.6, who: 'friend', scale: 3.2 })
+});
+LINES.push({                                                                   // NEW
+  beat: 'bug', who: 'hero',
+  text: "A bug? Dude, bugs don't have faces.",
+  html: 'A BUG? DUDE, BUGS DON\'T HAVE ' + Y('FACES')
 });
 LINES.push({
   beat: 'run', who: 'hero', cut: true,
@@ -72,21 +105,36 @@ LINES.push({
   html: 'HE ' + Y('SPRINTED') + ' BACK ACROSS THE STREET...'
 });
 LINES.push({
-  beat: 'crash', who: 'hero', hold: 1.6,
+  beat: 'crash', who: 'hero', hold: 1.2,
   text: '...and slammed right into my door!',
   html: '...AND ' + Y('SLAMMED') + ' RIGHT INTO MY DOOR!',
-  fx: new Array({ type: 'bonk', on: 'door', who: 'friend' })
+  fx: new Array({ type: 'bonk', on: 'door', at: 1.9, who: 'friend' })
+});
+LINES.push({                                                                   // NEW
+  beat: 'crash2', who: 'hero',
+  text: 'The whole house shook.',
+  html: 'THE WHOLE HOUSE ' + Y('SHOOK')
 });
 LINES.push({
   beat: 'stuck', who: 'friend', cut: true,
   text: 'Bro... does my head look big?!',
   html: '"BRO... DOES MY HEAD LOOK ' + Y('BIG') + '?!"'
 });
+LINES.push({                                                                   // NEW
+  beat: 'stuck2', who: 'hero',
+  text: 'He was completely wedged in the doorway.',
+  html: 'HE WAS COMPLETELY ' + Y('WEDGED') + ' IN THE DOORWAY'
+});
 LINES.push({
-  beat: 'lie4', who: 'hero', hold: 1.8,
+  beat: 'lie4', who: 'hero', hold: 1.4,
   text: 'Nah bro, totally normal!',
   html: '"NAH BRO, ' + Y('TOTALLY') + ' NORMAL!"',
-  fx: new Array({ type: 'pop', on: 'normal', who: 'hero', scale: 3.5 })
+  fx: new Array({ type: 'pop', on: 'normal', at: 1.6, who: 'hero', scale: 3.5 })
+});
+LINES.push({                                                                   // NEW
+  beat: 'after', who: 'hero',
+  text: 'Okay, that one backfired.',
+  html: 'OKAY, THAT ONE ' + Y('BACKFIRED')
 });
 LINES.push({
   beat: 'outro', who: 'hero',
@@ -97,6 +145,13 @@ LINES.push({
 // ---------- HELPERS ----------
 const sh = (cmd) => execSync(cmd, { stdio: 'pipe' });
 const ms = (t) => Math.round(t * 1000);
+const holdOf = (L) => (L.hold || 0) * HOLD_SCALE;
+// TTS reads this version: punctuation that TTS turns into long pauses is removed,
+// while ? ! and apostrophes stay. Captions keep the original text.
+const spoken = (text) => {
+  if (KEEP_PUNCT === '1') return text;
+  return text.replace(/\.{3}|[,;:.]/g, ' ').replace(/\s+/g, ' ').trim();
+};
 
 async function synth(tts, voice, text, outFile) {
   await tts.setMetadata(voice, OUTPUT_FORMAT.AUDIO_24KHZ_48KBITRATE_MONO_MP3);
@@ -111,6 +166,7 @@ function tune(inFile, outFile, semis) {
   const tempo = SPEED / pitch;
   let af = 'asetrate=24000*' + pitch.toFixed(4) + ',aresample=24000,atempo=' + tempo.toFixed(4);
   if (TREBLE !== 0) af += ',treble=g=' + TREBLE + ':f=3000';
+  if (TRIM === '1') af += ',silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.03,areverse,silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.03,areverse';
   sh('ffmpeg -y -i "' + inFile + '" -af "' + af + '" "' + outFile + '"');
 }
 
@@ -128,7 +184,7 @@ async function makeClips() {
     const clip = 'clip_' + i + '.mp3';
     const voice = L.who === 'friend' ? FRIEND_VOICE : HERO_VOICE;
     const semis = L.who === 'friend' ? FRIEND_SEMIS : HERO_SEMIS;
-    await synth(tts, voice, L.text, raw);
+    await synth(tts, voice, spoken(L.text), raw);
     tune(raw, clip, semis);
     fs.unlinkSync(raw);
     L.dur = duration(clip);
@@ -139,7 +195,7 @@ async function makeClips() {
 // ---------- STEP B: timings ----------
 function buildTimeline() {
   let fixed = LEAD + TAIL;
-  LINES.forEach((L) => { fixed += L.dur + (L.hold || 0); });
+  LINES.forEach((L) => { fixed += L.dur + holdOf(L); });
   const gaps = LINES.length - 1;
   const raw = gaps > 0 ? (TARGET - fixed) / gaps : 0;
   const gap = Math.min(MAX_GAP, Math.max(MIN_GAP, raw));
@@ -155,9 +211,9 @@ function buildTimeline() {
       if (f.on) f.at = W.wordStart(L.words, f.on) - L.start + 0.03;
       events.push({ type: f.type, t: L.start + f.at, who: f.who, scale: f.scale });
     });
-    cursor = L.end + (L.hold || 0) + gap;
+    cursor = L.end + holdOf(L) + gap;
   });
-  const total = LINES[LINES.length - 1].end + (LINES[LINES.length - 1].hold || 0) + TAIL;
+  const total = LINES[LINES.length - 1].end + holdOf(LINES[LINES.length - 1]) + TAIL;
   LINES.forEach((L, i) => {
     L.capEnd = i + 1 < LINES.length ? LINES[i + 1].start : total;
   });
@@ -217,6 +273,15 @@ function mixAudio(total, events) {
     ' | Friend: ' + FRIEND_VOICE + ' semis=' + FRIEND_SEMIS +
     ' | bgm: ' + (fs.existsSync('bgm.mp3') ? 'bgm.mp3' : 'marimba'));
   await makeClips();
+  if (process.env.VOICE_CLONE === '1' && fs.existsSync('voice_ref.mp3')) {
+    const clips = LINES.map((L, i) => 'clip_' + i + '.mp3');
+    execFileSync(process.platform === 'win32' ? 'python' : 'python3',
+      ['voice_clone.py', 'voice_ref.mp3', ...clips], { stdio: 'inherit' });
+    LINES.forEach((L, i) => { L.dur = duration('clip_' + i + '.mp3'); });
+    console.log('Voice clone applied');
+  } else {
+    console.log('Voice clone: off');
+  }
   const tl = buildTimeline();
   const total = Number(tl.total.toFixed(3));
   mixAudio(total, tl.events);

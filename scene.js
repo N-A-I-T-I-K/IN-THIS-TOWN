@@ -413,6 +413,7 @@ const evs = (type, who) => EV.filter((e) => e.type === type && (!who || e.who ==
 const bIntro = beat('intro'), bLie1 = beat('lie1'), bBrag = beat('brag'), bDare = beat('dare');
 const bPorch = beat('porch'), bGhost = beat('ghost'), bLie3 = beat('lie3'), bRun = beat('run');
 const bCrash = beat('crash'), bStuck = beat('stuck'), bLie4 = beat('lie4'), bOutro = beat('outro');
+const bRule = beat('rule');
 
 const heroPops = evs('pop', 'hero'), friendPops = evs('pop', 'friend');
 const bonkT = evs('bonk').length ? evs('bonk')[0].t : bCrash.start + 1.9;
@@ -594,13 +595,13 @@ window.renderAtTime = (t) => {
   if (t >= bDare.start) frot = lerp(-0.25, 0.85, ease((t - bDare.start) / 0.8));
 
   if (t >= bPorch.start) {                              // walk to the haunted porch
-    const w0 = bPorch.start + 0.2, w1 = Math.max(w0 + 1, bPorch.end + 0.4);
+    const w0 = bPorch.start + 0.2, w1 = Math.max(w0 + 1, bGhost.start - 0.3);
     const k = clamp01((t - w0) / (w1 - w0));
     const dir = Math.atan2(PORCH_F.x - FRIEND0.x, PORCH_F.z - FRIEND0.z);
     fx = lerp(FRIEND0.x, PORCH_F.x, k); fz = lerp(FRIEND0.z, PORCH_F.z, k);
     frot = k < 1 ? lerp(0.85, dir, ease(k * 5)) : lerp(dir, FACE_CAM, ease((t - w1) / 0.4));
     fMoving = k > 0 && k < 1;
-    if (fMoving) runLimbs(friend, tf, 9, 0.65);
+    if (fMoving) runLimbs(friend, tf, Math.min(9, 2 + (5.5 / (w1 - w0)) * 3), 0.55);
   }
   if (t >= booT) {                                      // ghost jump-scare
     const dt = t - booT;
@@ -662,12 +663,15 @@ window.renderAtTime = (t) => {
   // ---------------- CAMERA ----------------
   let C;
   const lt = (b) => t - b.start;
-  if (t < bLie1.start) C = [0, 9.8 - t * 0.45, 13.5 - t * 0.85, 0, 2.2, -2.5];
-  else if (t < bBrag.start) C = [-1.3, 2.35, 5.6 - lt(bLie1) * 0.1, -1.2, 2.6, 1.5];
-  else if (t < bDare.start) C = [1.3, 2.5, 6.2 - lt(bBrag) * 0.08, 1.1, 2.9, 1.5];
-  else if (t < bPorch.start) C = [0, 3.0, 9.8 - lt(bDare) * 0.12, 0, 3.0, 1.5];
+  const camLine = lines.find((l) => t >= l.start && t < l.capEnd) || NONE;
+  const camWho = camLine.beat === 'react' ? 'hero' : camLine.who;       // 'react' shows the hero's big head
+  if (t < bRule.start) C = [0, 9.8 - t * 0.45, 13.5 - t * 0.85, 0, 2.2, -2.5];                       // opening crane (first line only)
+  else if (t < bPorch.start && camLine.beat === 'dare') C = [0, 3.0, 9.8 - (t - camLine.start) * 0.12, 0, 3.0, 1.5];   // wide two-shot
+  else if (t < bPorch.start && camWho === 'friend') C = [1.3, 2.5, 6.2 - (t - camLine.start) * 0.08, 1.1, 2.9, 1.5];   // friend close-up
+  else if (t < bPorch.start) C = [-1.3, 2.35, 5.6 - (t - camLine.start) * 0.1, -1.2, 2.6, 1.5];                       // hero close-up
   else if (t < bGhost.start) C = [fx - 2.4, 3.2, fz + 5.2, fx + 0.6, 2.6, fz];
   else if (t < bLie3.start) C = [3.6, 3.0, 3.8 - lt(bGhost) * 0.1, 5.4, 3.0, -2.3];
+  else if (t < bonkT && camLine.who === 'hero' && t < runStart - 0.4) C = [-1.3, 2.35, 5.6, -1.2, 2.6, 1.5];
   else if (t < bonkT) C = mix(LIE3_CAM, chaseCam(fx), ease((t - (runStart - 0.4)) / 0.7));
   else if (t < bStuck.start) C = mix(chaseCam(DOOR_F.x), STUCK_CAM, ease((t - bonkT) / 1.3));
   else if (t < bLie4.start) C = [STUCK_CAM[0] - lt(bStuck) * 0.02, STUCK_CAM[1], STUCK_CAM[2] - lt(bStuck) * 0.08, STUCK_CAM[3], STUCK_CAM[4], STUCK_CAM[5]];

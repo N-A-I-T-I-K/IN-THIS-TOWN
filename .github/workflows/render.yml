@@ -17,6 +17,11 @@ jobs:
           node-version: 20
           cache: npm
 
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
       - name: Install ffmpeg and fonts-liberation
         run: |
           sudo apt-get update
@@ -24,6 +29,25 @@ jobs:
 
       - name: Install dependencies
         run: npm ci
+
+      - name: Install Python packages for the voice clone
+        run: pip install numpy onnxruntime soundfile soxr
+
+      - name: Cache voice-clone model
+        id: vc-cache
+        uses: actions/cache@v4
+        with:
+          path: vc_model
+          key: openvoice-v2-onnx-int8-v1
+
+      - name: Download voice-clone model (first run only)
+        if: steps.vc-cache.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p vc_model
+          for f in pipeline.py converter.onnx ref_encoder.onnx; do
+            curl -L -f -o "vc_model/$f" "https://huggingface.co/moonbox-dev/OpenVoiceV2-ONNX/resolve/main/int8/$f"
+          done
+          ls -l vc_model
 
       - name: Cache Playwright browsers
         id: pw-cache
@@ -40,8 +64,23 @@ jobs:
         if: steps.pw-cache.outputs.cache-hit == 'true'
         run: npx playwright install-deps chromium
 
+      # Voice + pacing settings live HERE (GitHub does not see the $env: values typed on your PC).
+      # VOICE_CLONE=1 re-voices every line into voice_ref.mp3 (if that file is in the repo).
       - name: Generate audio + timeline
         run: node update_audio.js
+        env:
+          VOICE_CLONE: '1'
+          HERO_VOICE: en-US-GuyNeural
+          FRIEND_VOICE: en-US-GuyNeural
+          HERO_SEMIS: '1.3'
+          FRIEND_SEMIS: '1.3'
+          SPEED: '1.05'
+          TREBLE: '3.6'
+          BGM_VOL: '0.22'
+          MIN_GAP: '0.25'
+          MAX_GAP: '1.6'
+          HOLD_SCALE: '1'
+          TARGET: '60'
 
       - name: Render video
         run: node render.js

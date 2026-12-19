@@ -8,560 +8,963 @@
       "text": "In this town, every lie makes your head grow.",
       "html": "IN THIS TOWN, EVERY <span style=\"color:#FFE600\">LIE</span> MAKES YOUR HEAD GROW",
       "start": 0.4,
-      "end": 3.151,
-      "capEnd": 4.745,
+      "end": 2.328,
+      "capEnd": 3.011,
       "words": [
         {
           "w": "In",
           "s": 0.4,
-          "e": 0.588
+          "e": 0.529
         },
         {
           "w": "this",
-          "s": 0.604,
-          "e": 0.876
+          "s": 0.54,
+          "e": 0.726
         },
         {
           "w": "town,",
-          "s": 0.899,
-          "e": 1.171
+          "s": 0.742,
+          "e": 0.928
         },
         {
           "w": "every",
-          "s": 1.335,
-          "e": 1.648
+          "s": 1.084,
+          "e": 1.299
         },
         {
           "w": "lie",
-          "s": 1.675,
-          "e": 1.905
+          "s": 1.317,
+          "e": 1.475
         },
         {
           "w": "makes",
-          "s": 1.925,
-          "e": 2.238
+          "s": 1.488,
+          "e": 1.703
         },
         {
           "w": "your",
-          "s": 2.266,
-          "e": 2.537
+          "s": 1.722,
+          "e": 1.908
         },
         {
           "w": "head",
-          "s": 2.561,
-          "e": 2.832
+          "s": 1.924,
+          "e": 2.11
         },
         {
           "w": "grow.",
-          "s": 2.856,
-          "e": 3.127
+          "s": 2.126,
+          "e": 2.312
         }
       ]
     },
     {
       "id": 1,
-      "beat": "lie1",
+      "beat": "rule",
       "who": "hero",
-      "text": "I totally ate all my broccoli today!",
-      "html": "\"I TOTALLY ATE ALL MY <span style=\"color:#FFE600\">BROCCOLI</span> TODAY!\"",
-      "start": 4.745,
-      "end": 7.111,
-      "capEnd": 9.905,
+      "text": "And I mean that literally, just ask my friend Jake.",
+      "html": "AND I MEAN THAT <span style=\"color:#FFE600\">LITERALLY</span>, JUST ASK MY FRIEND JAKE",
+      "start": 3.011,
+      "end": 5.351,
+      "capEnd": 6.034,
       "words": [
         {
+          "w": "And",
+          "s": 3.011,
+          "e": 3.182
+        },
+        {
           "w": "I",
-          "s": 4.745,
-          "e": 4.909
+          "s": 3.197,
+          "e": 3.306
         },
         {
-          "w": "totally",
-          "s": 4.923,
-          "e": 5.368
+          "w": "mean",
+          "s": 3.316,
+          "e": 3.518
         },
         {
-          "w": "ate",
-          "s": 5.406,
-          "e": 5.664
+          "w": "that",
+          "s": 3.536,
+          "e": 3.738
         },
         {
-          "w": "all",
-          "s": 5.686,
-          "e": 5.944
+          "w": "literally,",
+          "s": 3.756,
+          "e": 4.114
+        },
+        {
+          "w": "just",
+          "s": 4.285,
+          "e": 4.487
+        },
+        {
+          "w": "ask",
+          "s": 4.505,
+          "e": 4.676
         },
         {
           "w": "my",
-          "s": 5.966,
-          "e": 6.177
+          "s": 4.691,
+          "e": 4.831
         },
         {
-          "w": "broccoli",
-          "s": 6.195,
-          "e": 6.687
+          "w": "friend",
+          "s": 4.843,
+          "e": 5.108
         },
         {
-          "w": "today!",
-          "s": 6.729,
-          "e": 7.08
+          "w": "Jake.",
+          "s": 5.131,
+          "e": 5.333
         }
       ]
     },
     {
       "id": 2,
-      "beat": "brag",
-      "who": "friend",
-      "text": "I'm the bravest player in all of Roblox!",
-      "html": "\"I'M THE <span style=\"color:#FFE600\">BRAVEST</span> PLAYER IN ALL OF ROBLOX!\"",
-      "start": 9.905,
-      "end": 13.112,
-      "capEnd": 15.705,
+      "beat": "lie1",
+      "who": "hero",
+      "text": "I totally ate all my broccoli today!",
+      "html": "\"I TOTALLY ATE ALL MY <span style=\"color:#FFE600\">BROCCOLI</span> TODAY!\"",
+      "start": 6.034,
+      "end": 7.918,
+      "capEnd": 9.801,
       "words": [
         {
-          "w": "I'm",
-          "s": 9.905,
-          "e": 10.165
+          "w": "I",
+          "s": 6.034,
+          "e": 6.164
         },
         {
-          "w": "the",
-          "s": 10.188,
-          "e": 10.506
+          "w": "totally",
+          "s": 6.176,
+          "e": 6.53
         },
         {
-          "w": "bravest",
-          "s": 10.534,
-          "e": 11.083
-        },
-        {
-          "w": "player",
-          "s": 11.131,
-          "e": 11.623
-        },
-        {
-          "w": "in",
-          "s": 11.666,
-          "e": 11.926
+          "w": "ate",
+          "s": 6.561,
+          "e": 6.766
         },
         {
           "w": "all",
-          "s": 11.949,
-          "e": 12.267
+          "s": 6.784,
+          "e": 6.989
         },
         {
-          "w": "of",
-          "s": 12.295,
-          "e": 12.555
+          "w": "my",
+          "s": 7.006,
+          "e": 7.174
         },
         {
-          "w": "Roblox!",
-          "s": 12.577,
-          "e": 13.069
+          "w": "broccoli",
+          "s": 7.189,
+          "e": 7.58
+        },
+        {
+          "w": "today!",
+          "s": 7.614,
+          "e": 7.894
         }
       ]
     },
     {
       "id": 3,
-      "beat": "dare",
-      "who": "hero",
-      "text": "Oh yeah? Then go knock on the haunted house!",
-      "html": "THEN GO KNOCK ON THE <span style=\"color:#FFE600\">HAUNTED HOUSE</span>!",
-      "start": 15.705,
-      "end": 18.601,
-      "capEnd": 20.195,
+      "beat": "react",
+      "who": "friend",
+      "text": "Dude, your head just got huge!",
+      "html": "\"DUDE, YOUR HEAD JUST GOT <span style=\"color:#FFE600\">HUGE</span>!\"",
+      "start": 9.801,
+      "end": 11.504,
+      "capEnd": 12.187,
       "words": [
         {
-          "w": "Oh",
-          "s": 15.705,
-          "e": 15.897
+          "w": "Dude,",
+          "s": 9.801,
+          "e": 10.047
         },
         {
-          "w": "yeah?",
-          "s": 15.913,
-          "e": 16.19
+          "w": "your",
+          "s": 10.208,
+          "e": 10.454
         },
         {
-          "w": "Then",
-          "s": 16.494,
-          "e": 16.771
+          "w": "head",
+          "s": 10.476,
+          "e": 10.722
         },
         {
-          "w": "go",
-          "s": 16.795,
-          "e": 16.987
+          "w": "just",
+          "s": 10.743,
+          "e": 10.989
         },
         {
-          "w": "knock",
-          "s": 17.004,
-          "e": 17.323
+          "w": "got",
+          "s": 11.01,
+          "e": 11.219
         },
         {
-          "w": "on",
-          "s": 17.351,
-          "e": 17.543
-        },
-        {
-          "w": "the",
-          "s": 17.559,
-          "e": 17.794
-        },
-        {
-          "w": "haunted",
-          "s": 17.814,
-          "e": 18.219
-        },
-        {
-          "w": "house!",
-          "s": 18.254,
-          "e": 18.573
+          "w": "huge!",
+          "s": 11.237,
+          "e": 11.483
         }
       ]
     },
     {
       "id": 4,
-      "beat": "porch",
-      "who": "hero",
-      "text": "So he crept up to the creepy porch.",
-      "html": "SO HE CREPT UP TO THE <span style=\"color:#FFE600\">CREEPY</span> PORCH",
-      "start": 20.195,
-      "end": 22.468,
-      "capEnd": 24.062,
+      "beat": "brag",
+      "who": "friend",
+      "text": "Well, I'm the bravest player in all of Roblox!",
+      "html": "\"WELL, I'M THE <span style=\"color:#FFE600\">BRAVEST</span> PLAYER IN ALL OF ROBLOX!\"",
+      "start": 12.187,
+      "end": 14.491,
+      "capEnd": 16.174,
       "words": [
         {
-          "w": "So",
-          "s": 20.195,
-          "e": 20.395
+          "w": "Well,",
+          "s": 12.187,
+          "e": 12.412
         },
         {
-          "w": "he",
-          "s": 20.413,
-          "e": 20.613
-        },
-        {
-          "w": "crept",
-          "s": 20.63,
-          "e": 20.964
-        },
-        {
-          "w": "up",
-          "s": 20.993,
-          "e": 21.193
-        },
-        {
-          "w": "to",
-          "s": 21.211,
-          "e": 21.411
+          "w": "I'm",
+          "s": 12.572,
+          "e": 12.727
         },
         {
           "w": "the",
-          "s": 21.428,
-          "e": 21.673
+          "s": 12.741,
+          "e": 12.931
         },
         {
-          "w": "creepy",
-          "s": 21.694,
-          "e": 22.072
+          "w": "bravest",
+          "s": 12.948,
+          "e": 13.277
         },
         {
-          "w": "porch.",
-          "s": 22.105,
-          "e": 22.439
+          "w": "player",
+          "s": 13.306,
+          "e": 13.6
+        },
+        {
+          "w": "in",
+          "s": 13.625,
+          "e": 13.781
+        },
+        {
+          "w": "all",
+          "s": 13.795,
+          "e": 13.985
+        },
+        {
+          "w": "of",
+          "s": 14.002,
+          "e": 14.158
+        },
+        {
+          "w": "Roblox!",
+          "s": 14.171,
+          "e": 14.465
         }
       ]
     },
     {
       "id": 5,
-      "beat": "ghost",
-      "who": "friend",
-      "text": "Wait... what was that?!",
-      "html": "\"WAIT... WHAT WAS <span style=\"color:#FFE600\">THAT</span>?!\"",
-      "start": 24.062,
-      "end": 26.401,
-      "capEnd": 28.995,
+      "beat": "dare",
+      "who": "hero",
+      "text": "Oh yeah? Then go knock on the haunted house!",
+      "html": "THEN GO KNOCK ON THE <span style=\"color:#FFE600\">HAUNTED HOUSE</span>!",
+      "start": 16.174,
+      "end": 18.543,
+      "capEnd": 19.226,
       "words": [
         {
-          "w": "Wait...",
-          "s": 24.062,
-          "e": 24.55
+          "w": "Oh",
+          "s": 16.174,
+          "e": 16.327
         },
         {
-          "w": "what",
-          "s": 24.892,
-          "e": 25.38
+          "w": "yeah?",
+          "s": 16.34,
+          "e": 16.561
         },
         {
-          "w": "was",
-          "s": 25.422,
-          "e": 25.835
+          "w": "Then",
+          "s": 16.861,
+          "e": 17.082
         },
         {
-          "w": "that?!",
-          "s": 25.871,
-          "e": 26.359
+          "w": "go",
+          "s": 17.101,
+          "e": 17.254
+        },
+        {
+          "w": "knock",
+          "s": 17.267,
+          "e": 17.523
+        },
+        {
+          "w": "on",
+          "s": 17.545,
+          "e": 17.698
+        },
+        {
+          "w": "the",
+          "s": 17.711,
+          "e": 17.898
+        },
+        {
+          "w": "haunted",
+          "s": 17.914,
+          "e": 18.238
+        },
+        {
+          "w": "house!",
+          "s": 18.266,
+          "e": 18.521
         }
       ]
     },
     {
       "id": 6,
-      "beat": "lie3",
+      "beat": "accept",
       "who": "friend",
-      "text": "I'm not scared! That was just a bug!",
-      "html": "\"I'M NOT <span style=\"color:#FFE600\">SCARED</span>! THAT WAS JUST A BUG!\"",
-      "start": 28.995,
-      "end": 33.109,
-      "capEnd": 36.103,
+      "text": "Pfft, easy. Watch and learn.",
+      "html": "\"PFFT, EASY. WATCH AND <span style=\"color:#FFE600\">LEARN</span>.\"",
+      "start": 19.226,
+      "end": 20.633,
+      "capEnd": 21.316,
       "words": [
         {
-          "w": "I'm",
-          "s": 28.995,
-          "e": 29.34
+          "w": "Pfft,",
+          "s": 19.226,
+          "e": 19.402
         },
         {
-          "w": "not",
-          "s": 29.37,
-          "e": 29.792
+          "w": "easy.",
+          "s": 19.558,
+          "e": 19.734
         },
         {
-          "w": "scared!",
-          "s": 29.828,
-          "e": 30.48
+          "w": "Watch",
+          "s": 20.029,
+          "e": 20.232
         },
         {
-          "w": "That",
-          "s": 30.817,
-          "e": 31.315
+          "w": "and",
+          "s": 20.25,
+          "e": 20.399
         },
         {
-          "w": "was",
-          "s": 31.359,
-          "e": 31.78
-        },
-        {
-          "w": "just",
-          "s": 31.817,
-          "e": 32.316
-        },
-        {
-          "w": "a",
-          "s": 32.359,
-          "e": 32.627
-        },
-        {
-          "w": "bug!",
-          "s": 32.651,
-          "e": 33.072
+          "w": "learn.",
+          "s": 20.412,
+          "e": 20.615
         }
       ]
     },
     {
       "id": 7,
-      "beat": "run",
+      "beat": "porch",
       "who": "hero",
-      "text": "He sprinted back across the street...",
-      "html": "HE <span style=\"color:#FFE600\">SPRINTED</span> BACK ACROSS THE STREET...",
-      "start": 36.103,
-      "end": 38.638,
-      "capEnd": 40.232,
+      "text": "So he crept up to the creepy porch.",
+      "html": "SO HE CREPT UP TO THE <span style=\"color:#FFE600\">CREEPY</span> PORCH",
+      "start": 21.316,
+      "end": 23.082,
+      "capEnd": 23.765,
       "words": [
         {
-          "w": "He",
-          "s": 36.103,
-          "e": 36.342
+          "w": "So",
+          "s": 21.316,
+          "e": 21.472
         },
         {
-          "w": "sprinted",
-          "s": 36.362,
-          "e": 36.919
+          "w": "he",
+          "s": 21.485,
+          "e": 21.641
         },
         {
-          "w": "back",
-          "s": 36.967,
-          "e": 37.312
+          "w": "crept",
+          "s": 21.654,
+          "e": 21.913
         },
         {
-          "w": "across",
-          "s": 37.342,
-          "e": 37.792
+          "w": "up",
+          "s": 21.936,
+          "e": 22.092
+        },
+        {
+          "w": "to",
+          "s": 22.105,
+          "e": 22.261
         },
         {
           "w": "the",
-          "s": 37.831,
-          "e": 38.123
+          "s": 22.274,
+          "e": 22.464
         },
         {
-          "w": "street...",
-          "s": 38.148,
-          "e": 38.599
+          "w": "creepy",
+          "s": 22.481,
+          "e": 22.775
+        },
+        {
+          "w": "porch.",
+          "s": 22.8,
+          "e": 23.059
         }
       ]
     },
     {
       "id": 8,
-      "beat": "crash",
+      "beat": "porch2",
       "who": "hero",
-      "text": "...and slammed right into my door!",
-      "html": "...AND <span style=\"color:#FFE600\">SLAMMED</span> RIGHT INTO MY DOOR!",
-      "start": 40.232,
-      "end": 42.151,
-      "capEnd": 45.344,
+      "text": "Every step made the floor creak louder.",
+      "html": "EVERY STEP MADE THE FLOOR <span style=\"color:#FFE600\">CREAK</span> LOUDER",
+      "start": 23.765,
+      "end": 25.643,
+      "capEnd": 26.327,
       "words": [
         {
-          "w": "...and",
-          "s": 40.232,
-          "e": 40.475
+          "w": "Every",
+          "s": 23.765,
+          "e": 24.027
         },
         {
-          "w": "slammed",
-          "s": 40.496,
-          "e": 40.915
+          "w": "step",
+          "s": 24.05,
+          "e": 24.276
         },
         {
-          "w": "right",
-          "s": 40.952,
-          "e": 41.283
+          "w": "made",
+          "s": 24.296,
+          "e": 24.523
         },
         {
-          "w": "into",
-          "s": 41.311,
-          "e": 41.598
+          "w": "the",
+          "s": 24.543,
+          "e": 24.735
         },
         {
-          "w": "my",
-          "s": 41.623,
-          "e": 41.822
+          "w": "floor",
+          "s": 24.751,
+          "e": 25.013
         },
         {
-          "w": "door!",
-          "s": 41.839,
-          "e": 42.126
+          "w": "creak",
+          "s": 25.036,
+          "e": 25.298
+        },
+        {
+          "w": "louder.",
+          "s": 25.321,
+          "e": 25.617
         }
       ]
     },
     {
       "id": 9,
-      "beat": "stuck",
+      "beat": "ghost",
       "who": "friend",
-      "text": "Bro... does my head look big?!",
-      "html": "\"BRO... DOES MY HEAD LOOK <span style=\"color:#FFE600\">BIG</span>?!\"",
-      "start": 45.344,
-      "end": 49.051,
-      "capEnd": 50.645,
+      "text": "Wait... what was that?!",
+      "html": "\"WAIT... WHAT WAS <span style=\"color:#FFE600\">THAT</span>?!\"",
+      "start": 26.327,
+      "end": 27.406,
+      "capEnd": 29.089,
       "words": [
         {
-          "w": "Bro...",
-          "s": 45.344,
-          "e": 45.837
+          "w": "Wait...",
+          "s": 26.327,
+          "e": 26.513
         },
         {
-          "w": "does",
-          "s": 46.179,
-          "e": 46.761
+          "w": "what",
+          "s": 26.83,
+          "e": 27.016
         },
         {
-          "w": "my",
-          "s": 46.812,
-          "e": 47.215
+          "w": "was",
+          "s": 27.032,
+          "e": 27.19
         },
         {
-          "w": "head",
-          "s": 47.25,
-          "e": 47.832
-        },
-        {
-          "w": "look",
-          "s": 47.883,
-          "e": 48.465
-        },
-        {
-          "w": "big?!",
-          "s": 48.516,
-          "e": 49.008
+          "w": "that?!",
+          "s": 27.203,
+          "e": 27.39
         }
       ]
     },
     {
       "id": 10,
-      "beat": "lie4",
+      "beat": "ghost2",
       "who": "hero",
-      "text": "Nah bro, totally normal!",
-      "html": "\"NAH BRO, <span style=\"color:#FFE600\">TOTALLY</span> NORMAL!\"",
-      "start": 50.645,
-      "end": 52.604,
-      "capEnd": 55.998,
+      "text": "A real ghost popped out of the door!",
+      "html": "A REAL <span style=\"color:#FFE600\">GHOST</span> POPPED OUT OF THE DOOR!",
+      "start": 29.089,
+      "end": 30.682,
+      "capEnd": 31.365,
       "words": [
         {
-          "w": "Nah",
-          "s": 50.645,
-          "e": 50.962
+          "w": "A",
+          "s": 29.089,
+          "e": 29.196
         },
         {
-          "w": "bro,",
-          "s": 50.99,
-          "e": 51.307
+          "w": "real",
+          "s": 29.205,
+          "e": 29.404
         },
         {
-          "w": "totally",
-          "s": 51.475,
-          "e": 52.023
+          "w": "ghost",
+          "s": 29.421,
+          "e": 29.65
         },
         {
-          "w": "normal!",
-          "s": 52.071,
-          "e": 52.561
+          "w": "popped",
+          "s": 29.67,
+          "e": 29.929
+        },
+        {
+          "w": "out",
+          "s": 29.952,
+          "e": 30.12
+        },
+        {
+          "w": "of",
+          "s": 30.134,
+          "e": 30.272
+        },
+        {
+          "w": "the",
+          "s": 30.284,
+          "e": 30.452
+        },
+        {
+          "w": "door!",
+          "s": 30.466,
+          "e": 30.665
         }
       ]
     },
     {
       "id": 11,
+      "beat": "lie3",
+      "who": "friend",
+      "text": "I'm not scared! That was just a bug!",
+      "html": "\"I'M NOT <span style=\"color:#FFE600\">SCARED</span>! THAT WAS JUST A BUG!\"",
+      "start": 31.365,
+      "end": 34.478,
+      "capEnd": 36.561,
+      "words": [
+        {
+          "w": "I'm",
+          "s": 31.365,
+          "e": 31.62
+        },
+        {
+          "w": "not",
+          "s": 31.642,
+          "e": 31.954
+        },
+        {
+          "w": "scared!",
+          "s": 31.981,
+          "e": 32.462
+        },
+        {
+          "w": "That",
+          "s": 32.784,
+          "e": 33.153
+        },
+        {
+          "w": "was",
+          "s": 33.185,
+          "e": 33.496
+        },
+        {
+          "w": "just",
+          "s": 33.523,
+          "e": 33.892
+        },
+        {
+          "w": "a",
+          "s": 33.924,
+          "e": 34.122
+        },
+        {
+          "w": "bug!",
+          "s": 34.139,
+          "e": 34.451
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "beat": "bug",
+      "who": "hero",
+      "text": "A bug? Dude, bugs don't have faces.",
+      "html": "A BUG? DUDE, BUGS DON'T HAVE <span style=\"color:#FFE600\">FACES</span>",
+      "start": 36.561,
+      "end": 38.964,
+      "capEnd": 39.647,
+      "words": [
+        {
+          "w": "A",
+          "s": 36.561,
+          "e": 36.711
+        },
+        {
+          "w": "bug?",
+          "s": 36.724,
+          "e": 36.96
+        },
+        {
+          "w": "Dude,",
+          "s": 37.261,
+          "e": 37.54
+        },
+        {
+          "w": "bugs",
+          "s": 37.704,
+          "e": 37.983
+        },
+        {
+          "w": "don't",
+          "s": 38.007,
+          "e": 38.287
+        },
+        {
+          "w": "have",
+          "s": 38.311,
+          "e": 38.59
+        },
+        {
+          "w": "faces.",
+          "s": 38.614,
+          "e": 38.936
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "beat": "run",
+      "who": "hero",
+      "text": "He sprinted back across the street...",
+      "html": "HE <span style=\"color:#FFE600\">SPRINTED</span> BACK ACROSS THE STREET...",
+      "start": 39.647,
+      "end": 41.202,
+      "capEnd": 41.885,
+      "words": [
+        {
+          "w": "He",
+          "s": 39.647,
+          "e": 39.793
+        },
+        {
+          "w": "sprinted",
+          "s": 39.806,
+          "e": 40.147
+        },
+        {
+          "w": "back",
+          "s": 40.177,
+          "e": 40.388
+        },
+        {
+          "w": "across",
+          "s": 40.407,
+          "e": 40.683
+        },
+        {
+          "w": "the",
+          "s": 40.707,
+          "e": 40.886
+        },
+        {
+          "w": "street...",
+          "s": 40.902,
+          "e": 41.178
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "beat": "crash",
+      "who": "hero",
+      "text": "...and slammed right into my door!",
+      "html": "...AND <span style=\"color:#FFE600\">SLAMMED</span> RIGHT INTO MY DOOR!",
+      "start": 41.885,
+      "end": 43.272,
+      "capEnd": 45.155,
+      "words": [
+        {
+          "w": "...and",
+          "s": 41.885,
+          "e": 42.06
+        },
+        {
+          "w": "slammed",
+          "s": 42.076,
+          "e": 42.379
+        },
+        {
+          "w": "right",
+          "s": 42.405,
+          "e": 42.644
+        },
+        {
+          "w": "into",
+          "s": 42.665,
+          "e": 42.873
+        },
+        {
+          "w": "my",
+          "s": 42.891,
+          "e": 43.034
+        },
+        {
+          "w": "door!",
+          "s": 43.047,
+          "e": 43.254
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "beat": "crash2",
+      "who": "hero",
+      "text": "The whole house shook.",
+      "html": "THE WHOLE HOUSE <span style=\"color:#FFE600\">SHOOK</span>",
+      "start": 45.155,
+      "end": 46.06,
+      "capEnd": 46.743,
+      "words": [
+        {
+          "w": "The",
+          "s": 45.155,
+          "e": 45.319
+        },
+        {
+          "w": "whole",
+          "s": 45.333,
+          "e": 45.556
+        },
+        {
+          "w": "house",
+          "s": 45.575,
+          "e": 45.798
+        },
+        {
+          "w": "shook.",
+          "s": 45.818,
+          "e": 46.041
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "beat": "stuck",
+      "who": "friend",
+      "text": "Bro... does my head look big?!",
+      "html": "\"BRO... DOES MY HEAD LOOK <span style=\"color:#FFE600\">BIG</span>?!\"",
+      "start": 46.743,
+      "end": 48.246,
+      "capEnd": 48.929,
+      "words": [
+        {
+          "w": "Bro...",
+          "s": 46.743,
+          "e": 46.917
+        },
+        {
+          "w": "does",
+          "s": 47.232,
+          "e": 47.438
+        },
+        {
+          "w": "my",
+          "s": 47.455,
+          "e": 47.598
+        },
+        {
+          "w": "head",
+          "s": 47.61,
+          "e": 47.816
+        },
+        {
+          "w": "look",
+          "s": 47.834,
+          "e": 48.039
+        },
+        {
+          "w": "big?!",
+          "s": 48.057,
+          "e": 48.231
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "beat": "stuck2",
+      "who": "hero",
+      "text": "He was completely wedged in the doorway.",
+      "html": "HE WAS COMPLETELY <span style=\"color:#FFE600\">WEDGED</span> IN THE DOORWAY",
+      "start": 48.929,
+      "end": 50.79,
+      "capEnd": 51.473,
+      "words": [
+        {
+          "w": "He",
+          "s": 48.929,
+          "e": 49.082
+        },
+        {
+          "w": "was",
+          "s": 49.095,
+          "e": 49.281
+        },
+        {
+          "w": "completely",
+          "s": 49.298,
+          "e": 49.721
+        },
+        {
+          "w": "wedged",
+          "s": 49.758,
+          "e": 50.046
+        },
+        {
+          "w": "in",
+          "s": 50.071,
+          "e": 50.224
+        },
+        {
+          "w": "the",
+          "s": 50.237,
+          "e": 50.424
+        },
+        {
+          "w": "doorway.",
+          "s": 50.44,
+          "e": 50.762
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "beat": "lie4",
+      "who": "hero",
+      "text": "Nah bro, totally normal!",
+      "html": "\"NAH BRO, <span style=\"color:#FFE600\">TOTALLY</span> NORMAL!\"",
+      "start": 51.473,
+      "end": 52.717,
+      "capEnd": 54.8,
+      "words": [
+        {
+          "w": "Nah",
+          "s": 51.473,
+          "e": 51.666
+        },
+        {
+          "w": "bro,",
+          "s": 51.682,
+          "e": 51.875
+        },
+        {
+          "w": "totally",
+          "s": 52.032,
+          "e": 52.364
+        },
+        {
+          "w": "normal!",
+          "s": 52.393,
+          "e": 52.691
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "beat": "after",
+      "who": "hero",
+      "text": "Okay, that one backfired.",
+      "html": "OKAY, THAT ONE <span style=\"color:#FFE600\">BACKFIRED</span>",
+      "start": 54.8,
+      "end": 56.045,
+      "capEnd": 56.728,
+      "words": [
+        {
+          "w": "Okay,",
+          "s": 54.8,
+          "e": 55.02
+        },
+        {
+          "w": "that",
+          "s": 55.179,
+          "e": 55.4
+        },
+        {
+          "w": "one",
+          "s": 55.419,
+          "e": 55.605
+        },
+        {
+          "w": "backfired.",
+          "s": 55.621,
+          "e": 56.011
+        }
+      ]
+    },
+    {
+      "id": 20,
       "beat": "outro",
       "who": "hero",
       "text": "Moral of the story: never lie in this town.",
       "html": "NEVER <span style=\"color:#FFE600\">LIE</span> IN THIS TOWN",
-      "start": 55.998,
+      "start": 56.728,
       "end": 58.8,
       "capEnd": 60,
       "words": [
         {
           "w": "Moral",
-          "s": 55.998,
-          "e": 56.329
+          "s": 56.728,
+          "e": 56.968
         },
         {
           "w": "of",
-          "s": 56.358,
-          "e": 56.556
+          "s": 56.989,
+          "e": 57.133
         },
         {
           "w": "the",
-          "s": 56.574,
-          "e": 56.816
+          "s": 57.146,
+          "e": 57.322
         },
         {
           "w": "story:",
-          "s": 56.837,
-          "e": 57.168
+          "s": 57.337,
+          "e": 57.577
         },
         {
           "w": "never",
-          "s": 57.337,
-          "e": 57.668
+          "s": 57.738,
+          "e": 57.978
         },
         {
           "w": "lie",
-          "s": 57.697,
-          "e": 57.94
+          "s": 57.999,
+          "e": 58.175
         },
         {
           "w": "in",
-          "s": 57.961,
-          "e": 58.159
+          "s": 58.191,
+          "e": 58.335
         },
         {
           "w": "this",
-          "s": 58.176,
-          "e": 58.463
+          "s": 58.347,
+          "e": 58.556
         },
         {
           "w": "town.",
-          "s": 58.488,
-          "e": 58.775
+          "s": 58.574,
+          "e": 58.782
         }
       ]
     }
@@ -569,61 +972,61 @@
   "events": [
     {
       "type": "pop",
-      "t": 6.225,
+      "t": 7.218,
       "who": "hero",
       "scale": 2
     },
     {
       "type": "whoosh",
-      "t": 9.785,
+      "t": 12.067,
       "who": null,
       "scale": null
     },
     {
       "type": "pop",
-      "t": 12.607,
+      "t": 14.201,
       "who": "friend",
       "scale": 2.2
     },
     {
       "type": "whoosh",
-      "t": 20.075,
+      "t": 21.196,
       "who": null,
       "scale": null
     },
     {
       "type": "boo",
-      "t": 25.901,
+      "t": 27.233,
       "who": "ghost",
       "scale": null
     },
     {
       "type": "pop",
-      "t": 32.681,
+      "t": 34.169,
       "who": "friend",
       "scale": 3.2
     },
     {
       "type": "whoosh",
-      "t": 35.983,
+      "t": 39.527,
       "who": null,
       "scale": null
     },
     {
       "type": "bonk",
-      "t": 41.869,
+      "t": 43.077,
       "who": "friend",
       "scale": null
     },
     {
       "type": "whoosh",
-      "t": 45.224,
+      "t": 46.623,
       "who": null,
       "scale": null
     },
     {
       "type": "pop",
-      "t": 52.101,
+      "t": 52.424,
       "who": "hero",
       "scale": 3.5
     }
@@ -632,7 +1035,7 @@
     {
       "line": 0,
       "s": 0.37,
-      "e": 0.869,
+      "e": 0.712,
       "words": [
         {
           "w": "In",
@@ -646,8 +1049,8 @@
     },
     {
       "line": 0,
-      "s": 0.869,
-      "e": 1.305,
+      "s": 0.712,
+      "e": 1.054,
       "words": [
         {
           "w": "town,",
@@ -657,8 +1060,8 @@
     },
     {
       "line": 0,
-      "s": 1.305,
-      "e": 1.645,
+      "s": 1.054,
+      "e": 1.287,
       "words": [
         {
           "w": "every",
@@ -668,8 +1071,8 @@
     },
     {
       "line": 0,
-      "s": 1.645,
-      "e": 1.895,
+      "s": 1.287,
+      "e": 1.458,
       "words": [
         {
           "w": "lie",
@@ -679,8 +1082,8 @@
     },
     {
       "line": 0,
-      "s": 1.895,
-      "e": 2.236,
+      "s": 1.458,
+      "e": 1.692,
       "words": [
         {
           "w": "makes",
@@ -690,8 +1093,8 @@
     },
     {
       "line": 0,
-      "s": 2.236,
-      "e": 2.531,
+      "s": 1.692,
+      "e": 1.894,
       "words": [
         {
           "w": "your",
@@ -701,8 +1104,8 @@
     },
     {
       "line": 0,
-      "s": 2.531,
-      "e": 2.826,
+      "s": 1.894,
+      "e": 2.096,
       "words": [
         {
           "w": "head",
@@ -712,8 +1115,8 @@
     },
     {
       "line": 0,
-      "s": 2.826,
-      "e": 3.401,
+      "s": 2.096,
+      "e": 2.578,
       "words": [
         {
           "w": "grow.",
@@ -723,8 +1126,104 @@
     },
     {
       "line": 1,
-      "s": 4.715,
-      "e": 5.376,
+      "s": 2.981,
+      "e": 3.286,
+      "words": [
+        {
+          "w": "And",
+          "hl": false
+        },
+        {
+          "w": "I",
+          "hl": false
+        }
+      ]
+    },
+    {
+      "line": 1,
+      "s": 3.286,
+      "e": 3.506,
+      "words": [
+        {
+          "w": "mean",
+          "hl": false
+        }
+      ]
+    },
+    {
+      "line": 1,
+      "s": 3.506,
+      "e": 3.726,
+      "words": [
+        {
+          "w": "that",
+          "hl": false
+        }
+      ]
+    },
+    {
+      "line": 1,
+      "s": 3.726,
+      "e": 4.255,
+      "words": [
+        {
+          "w": "literally,",
+          "hl": true
+        }
+      ]
+    },
+    {
+      "line": 1,
+      "s": 4.255,
+      "e": 4.475,
+      "words": [
+        {
+          "w": "just",
+          "hl": false
+        }
+      ]
+    },
+    {
+      "line": 1,
+      "s": 4.475,
+      "e": 4.661,
+      "words": [
+        {
+          "w": "ask",
+          "hl": false
+        }
+      ]
+    },
+    {
+      "line": 1,
+      "s": 4.661,
+      "e": 5.101,
+      "words": [
+        {
+          "w": "my",
+          "hl": false
+        },
+        {
+          "w": "friend",
+          "hl": false
+        }
+      ]
+    },
+    {
+      "line": 1,
+      "s": 5.101,
+      "e": 5.601,
+      "words": [
+        {
+          "w": "Jake.",
+          "hl": false
+        }
+      ]
+    },
+    {
+      "line": 2,
+      "s": 6.004,
+      "e": 6.531,
       "words": [
         {
           "w": "I",
@@ -737,9 +1236,9 @@
       ]
     },
     {
-      "line": 1,
-      "s": 5.376,
-      "e": 5.656,
+      "line": 2,
+      "s": 6.531,
+      "e": 6.754,
       "words": [
         {
           "w": "ate",
@@ -748,9 +1247,9 @@
       ]
     },
     {
-      "line": 1,
-      "s": 5.656,
-      "e": 5.936,
+      "line": 2,
+      "s": 6.754,
+      "e": 6.976,
       "words": [
         {
           "w": "all",
@@ -759,9 +1258,9 @@
       ]
     },
     {
-      "line": 1,
-      "s": 5.936,
-      "e": 6.699,
+      "line": 2,
+      "s": 6.976,
+      "e": 7.584,
       "words": [
         {
           "w": "my",
@@ -774,9 +1273,9 @@
       ]
     },
     {
-      "line": 1,
-      "s": 6.699,
-      "e": 7.361,
+      "line": 2,
+      "s": 7.584,
+      "e": 8.168,
       "words": [
         {
           "w": "today!",
@@ -785,9 +1284,86 @@
       ]
     },
     {
-      "line": 2,
-      "s": 9.875,
-      "e": 10.158,
+      "line": 3,
+      "s": 9.771,
+      "e": 10.178,
+      "words": [
+        {
+          "w": "Dude,",
+          "hl": false
+        }
+      ]
+    },
+    {
+      "line": 3,
+      "s": 10.178,
+      "e": 10.446,
+      "words": [
+        {
+          "w": "your",
+          "hl": false
+        }
+      ]
+    },
+    {
+      "line": 3,
+      "s": 10.446,
+      "e": 10.713,
+      "words": [
+        {
+          "w": "head",
+          "hl": false
+        }
+      ]
+    },
+    {
+      "line": 3,
+      "s": 10.713,
+      "e": 10.98,
+      "words": [
+        {
+          "w": "just",
+          "hl": false
+        }
+      ]
+    },
+    {
+      "line": 3,
+      "s": 10.98,
+      "e": 11.207,
+      "words": [
+        {
+          "w": "got",
+          "hl": false
+        }
+      ]
+    },
+    {
+      "line": 3,
+      "s": 11.207,
+      "e": 11.754,
+      "words": [
+        {
+          "w": "huge!",
+          "hl": true
+        }
+      ]
+    },
+    {
+      "line": 4,
+      "s": 12.157,
+      "e": 12.542,
+      "words": [
+        {
+          "w": "Well,",
+          "hl": false
+        }
+      ]
+    },
+    {
+      "line": 4,
+      "s": 12.542,
+      "e": 12.711,
       "words": [
         {
           "w": "I'm",
@@ -796,9 +1372,9 @@
       ]
     },
     {
-      "line": 2,
-      "s": 10.158,
-      "e": 11.101,
+      "line": 4,
+      "s": 12.711,
+      "e": 13.276,
       "words": [
         {
           "w": "the",
@@ -811,9 +1387,9 @@
       ]
     },
     {
-      "line": 2,
-      "s": 11.101,
-      "e": 11.636,
+      "line": 4,
+      "s": 13.276,
+      "e": 13.595,
       "words": [
         {
           "w": "player",
@@ -822,9 +1398,9 @@
       ]
     },
     {
-      "line": 2,
-      "s": 11.636,
-      "e": 12.265,
+      "line": 4,
+      "s": 13.595,
+      "e": 13.972,
       "words": [
         {
           "w": "in",
@@ -837,9 +1413,9 @@
       ]
     },
     {
-      "line": 2,
-      "s": 12.265,
-      "e": 13.362,
+      "line": 4,
+      "s": 13.972,
+      "e": 14.741,
       "words": [
         {
           "w": "of",
@@ -852,9 +1428,9 @@
       ]
     },
     {
-      "line": 3,
-      "s": 15.675,
-      "e": 16.464,
+      "line": 5,
+      "s": 16.144,
+      "e": 16.831,
       "words": [
         {
           "w": "Oh",
@@ -867,9 +1443,9 @@
       ]
     },
     {
-      "line": 3,
-      "s": 16.464,
-      "e": 16.765,
+      "line": 5,
+      "s": 16.831,
+      "e": 17.071,
       "words": [
         {
           "w": "Then",
@@ -878,9 +1454,9 @@
       ]
     },
     {
-      "line": 3,
-      "s": 16.765,
-      "e": 16.974,
+      "line": 5,
+      "s": 17.071,
+      "e": 17.237,
       "words": [
         {
           "w": "go",
@@ -889,9 +1465,9 @@
       ]
     },
     {
-      "line": 3,
-      "s": 16.974,
-      "e": 17.321,
+      "line": 5,
+      "s": 17.237,
+      "e": 17.515,
       "words": [
         {
           "w": "knock",
@@ -900,9 +1476,9 @@
       ]
     },
     {
-      "line": 3,
-      "s": 17.321,
-      "e": 17.784,
+      "line": 5,
+      "s": 17.515,
+      "e": 17.884,
       "words": [
         {
           "w": "on",
@@ -915,9 +1491,9 @@
       ]
     },
     {
-      "line": 3,
-      "s": 17.784,
-      "e": 18.224,
+      "line": 5,
+      "s": 17.884,
+      "e": 18.236,
       "words": [
         {
           "w": "haunted",
@@ -926,9 +1502,9 @@
       ]
     },
     {
-      "line": 3,
-      "s": 18.224,
-      "e": 18.851,
+      "line": 5,
+      "s": 18.236,
+      "e": 18.793,
       "words": [
         {
           "w": "house!",
@@ -937,9 +1513,57 @@
       ]
     },
     {
-      "line": 4,
-      "s": 20.165,
-      "e": 20.6,
+      "line": 6,
+      "s": 19.196,
+      "e": 19.528,
+      "words": [
+        {
+          "w": "Pfft,",
+          "hl": false
+        }
+      ]
+    },
+    {
+      "line": 6,
+      "s": 19.528,
+      "e": 19.999,
+      "words": [
+        {
+          "w": "easy.",
+          "hl": false
+        }
+      ]
+    },
+    {
+      "line": 6,
+      "s": 19.999,
+      "e": 20.22,
+      "words": [
+        {
+          "w": "Watch",
+          "hl": false
+        }
+      ]
+    },
+    {
+      "line": 6,
+      "s": 20.22,
+      "e": 20.883,
+      "words": [
+        {
+          "w": "and",
+          "hl": false
+        },
+        {
+          "w": "learn.",
+          "hl": true
+        }
+      ]
+    },
+    {
+      "line": 7,
+      "s": 21.286,
+      "e": 21.624,
       "words": [
         {
           "w": "So",
@@ -952,9 +1576,9 @@
       ]
     },
     {
-      "line": 4,
-      "s": 20.6,
-      "e": 20.963,
+      "line": 7,
+      "s": 21.624,
+      "e": 21.906,
       "words": [
         {
           "w": "crept",
@@ -963,9 +1587,9 @@
       ]
     },
     {
-      "line": 4,
-      "s": 20.963,
-      "e": 21.398,
+      "line": 7,
+      "s": 21.906,
+      "e": 22.244,
       "words": [
         {
           "w": "up",
@@ -978,9 +1602,9 @@
       ]
     },
     {
-      "line": 4,
-      "s": 21.398,
-      "e": 22.075,
+      "line": 7,
+      "s": 22.244,
+      "e": 22.77,
       "words": [
         {
           "w": "the",
@@ -993,9 +1617,9 @@
       ]
     },
     {
-      "line": 4,
-      "s": 22.075,
-      "e": 22.718,
+      "line": 7,
+      "s": 22.77,
+      "e": 23.332,
       "words": [
         {
           "w": "porch.",
@@ -1004,9 +1628,79 @@
       ]
     },
     {
-      "line": 5,
-      "s": 24.032,
-      "e": 24.862,
+      "line": 8,
+      "s": 23.735,
+      "e": 24.02,
+      "words": [
+        {
+          "w": "Every",
+          "hl": false
+        }
+      ]
+    },
+    {
+      "line": 8,
+      "s": 24.02,
+      "e": 24.266,
+      "words": [
+        {
+          "w": "step",
+          "hl": false
+        }
+      ]
+    },
+    {
+      "line": 8,
+      "s": 24.266,
+      "e": 24.513,
+      "words": [
+        {
+          "w": "made",
+          "hl": false
+        }
+      ]
+    },
+    {
+      "line": 8,
+      "s": 24.513,
+      "e": 25.006,
+      "words": [
+        {
+          "w": "the",
+          "hl": false
+        },
+        {
+          "w": "floor",
+          "hl": false
+        }
+      ]
+    },
+    {
+      "line": 8,
+      "s": 25.006,
+      "e": 25.291,
+      "words": [
+        {
+          "w": "creak",
+          "hl": true
+        }
+      ]
+    },
+    {
+      "line": 8,
+      "s": 25.291,
+      "e": 25.893,
+      "words": [
+        {
+          "w": "louder.",
+          "hl": false
+        }
+      ]
+    },
+    {
+      "line": 9,
+      "s": 26.297,
+      "e": 26.8,
       "words": [
         {
           "w": "Wait...",
@@ -1015,9 +1709,9 @@
       ]
     },
     {
-      "line": 5,
-      "s": 24.862,
-      "e": 25.392,
+      "line": 9,
+      "s": 26.8,
+      "e": 27.002,
       "words": [
         {
           "w": "what",
@@ -1026,9 +1720,9 @@
       ]
     },
     {
-      "line": 5,
-      "s": 25.392,
-      "e": 26.651,
+      "line": 9,
+      "s": 27.002,
+      "e": 27.656,
       "words": [
         {
           "w": "was",
@@ -1041,315 +1735,57 @@
       ]
     },
     {
-      "line": 6,
-      "s": 28.965,
-      "e": 29.34,
-      "words": [
-        {
-          "w": "I'm",
-          "hl": false
-        }
-      ]
-    },
-    {
-      "line": 6,
-      "s": 29.34,
-      "e": 29.798,
-      "words": [
-        {
-          "w": "not",
-          "hl": false
-        }
-      ]
-    },
-    {
-      "line": 6,
-      "s": 29.798,
-      "e": 30.787,
-      "words": [
-        {
-          "w": "scared!",
-          "hl": true
-        }
-      ]
-    },
-    {
-      "line": 6,
-      "s": 30.787,
-      "e": 31.329,
-      "words": [
-        {
-          "w": "That",
-          "hl": false
-        }
-      ]
-    },
-    {
-      "line": 6,
-      "s": 31.329,
-      "e": 32.329,
-      "words": [
-        {
-          "w": "was",
-          "hl": false
-        },
-        {
-          "w": "just",
-          "hl": false
-        }
-      ]
-    },
-    {
-      "line": 6,
-      "s": 32.329,
-      "e": 33.359,
-      "words": [
-        {
-          "w": "a",
-          "hl": false
-        },
-        {
-          "w": "bug!",
-          "hl": false
-        }
-      ]
-    },
-    {
-      "line": 7,
-      "s": 36.073,
-      "e": 36.937,
-      "words": [
-        {
-          "w": "He",
-          "hl": false
-        },
-        {
-          "w": "sprinted",
-          "hl": true
-        }
-      ]
-    },
-    {
-      "line": 7,
-      "s": 36.937,
-      "e": 37.312,
-      "words": [
-        {
-          "w": "back",
-          "hl": false
-        }
-      ]
-    },
-    {
-      "line": 7,
-      "s": 37.312,
-      "e": 37.801,
-      "words": [
-        {
-          "w": "across",
-          "hl": false
-        }
-      ]
-    },
-    {
-      "line": 7,
-      "s": 37.801,
-      "e": 38.118,
-      "words": [
-        {
-          "w": "the",
-          "hl": false
-        }
-      ]
-    },
-    {
-      "line": 7,
-      "s": 38.118,
-      "e": 38.888,
-      "words": [
-        {
-          "w": "street...",
-          "hl": false
-        }
-      ]
-    },
-    {
-      "line": 8,
-      "s": 40.202,
-      "e": 40.466,
-      "words": [
-        {
-          "w": "...and",
-          "hl": false
-        }
-      ]
-    },
-    {
-      "line": 8,
-      "s": 40.466,
-      "e": 40.922,
-      "words": [
-        {
-          "w": "slammed",
-          "hl": true
-        }
-      ]
-    },
-    {
-      "line": 8,
-      "s": 40.922,
-      "e": 41.281,
-      "words": [
-        {
-          "w": "right",
-          "hl": false
-        }
-      ]
-    },
-    {
-      "line": 8,
-      "s": 41.281,
-      "e": 41.593,
-      "words": [
-        {
-          "w": "into",
-          "hl": false
-        }
-      ]
-    },
-    {
-      "line": 8,
-      "s": 41.593,
-      "e": 42.401,
-      "words": [
-        {
-          "w": "my",
-          "hl": false
-        },
-        {
-          "w": "door!",
-          "hl": false
-        }
-      ]
-    },
-    {
-      "line": 9,
-      "s": 45.314,
-      "e": 46.149,
-      "words": [
-        {
-          "w": "Bro...",
-          "hl": false
-        }
-      ]
-    },
-    {
-      "line": 9,
-      "s": 46.149,
-      "e": 46.782,
-      "words": [
-        {
-          "w": "does",
-          "hl": false
-        }
-      ]
-    },
-    {
-      "line": 9,
-      "s": 46.782,
-      "e": 47.853,
-      "words": [
-        {
-          "w": "my",
-          "hl": false
-        },
-        {
-          "w": "head",
-          "hl": false
-        }
-      ]
-    },
-    {
-      "line": 9,
-      "s": 47.853,
-      "e": 48.486,
-      "words": [
-        {
-          "w": "look",
-          "hl": false
-        }
-      ]
-    },
-    {
-      "line": 9,
-      "s": 48.486,
-      "e": 49.301,
-      "words": [
-        {
-          "w": "big?!",
-          "hl": true
-        }
-      ]
-    },
-    {
       "line": 10,
-      "s": 50.615,
-      "e": 50.96,
+      "s": 29.059,
+      "e": 29.391,
       "words": [
         {
-          "w": "Nah",
+          "w": "A",
+          "hl": false
+        },
+        {
+          "w": "real",
           "hl": false
         }
       ]
     },
     {
       "line": 10,
-      "s": 50.96,
-      "e": 51.445,
+      "s": 29.391,
+      "e": 29.64,
       "words": [
         {
-          "w": "bro,",
-          "hl": false
-        }
-      ]
-    },
-    {
-      "line": 10,
-      "s": 51.445,
-      "e": 52.041,
-      "words": [
-        {
-          "w": "totally",
+          "w": "ghost",
           "hl": true
         }
       ]
     },
     {
       "line": 10,
-      "s": 52.041,
-      "e": 52.854,
+      "s": 29.64,
+      "e": 29.922,
       "words": [
         {
-          "w": "normal!",
+          "w": "popped",
           "hl": false
         }
       ]
     },
     {
-      "line": 11,
-      "s": 55.968,
-      "e": 56.328,
+      "line": 10,
+      "s": 29.922,
+      "e": 30.104,
       "words": [
         {
-          "w": "Moral",
+          "w": "out",
           "hl": false
         }
       ]
     },
     {
-      "line": 11,
-      "s": 56.328,
-      "e": 56.807,
+      "line": 10,
+      "s": 30.104,
+      "e": 30.436,
       "words": [
         {
           "w": "of",
@@ -1362,9 +1798,555 @@
       ]
     },
     {
+      "line": 10,
+      "s": 30.436,
+      "e": 30.932,
+      "words": [
+        {
+          "w": "door!",
+          "hl": false
+        }
+      ]
+    },
+    {
       "line": 11,
-      "s": 56.807,
+      "s": 31.335,
+      "e": 31.612,
+      "words": [
+        {
+          "w": "I'm",
+          "hl": false
+        }
+      ]
+    },
+    {
+      "line": 11,
+      "s": 31.612,
+      "e": 31.951,
+      "words": [
+        {
+          "w": "not",
+          "hl": false
+        }
+      ]
+    },
+    {
+      "line": 11,
+      "s": 31.951,
+      "e": 32.754,
+      "words": [
+        {
+          "w": "scared!",
+          "hl": true
+        }
+      ]
+    },
+    {
+      "line": 11,
+      "s": 32.754,
+      "e": 33.155,
+      "words": [
+        {
+          "w": "That",
+          "hl": false
+        }
+      ]
+    },
+    {
+      "line": 11,
+      "s": 33.155,
+      "e": 33.894,
+      "words": [
+        {
+          "w": "was",
+          "hl": false
+        },
+        {
+          "w": "just",
+          "hl": false
+        }
+      ]
+    },
+    {
+      "line": 11,
+      "s": 33.894,
+      "e": 34.728,
+      "words": [
+        {
+          "w": "a",
+          "hl": false
+        },
+        {
+          "w": "bug!",
+          "hl": false
+        }
+      ]
+    },
+    {
+      "line": 12,
+      "s": 36.531,
+      "e": 37.231,
+      "words": [
+        {
+          "w": "A",
+          "hl": false
+        },
+        {
+          "w": "bug?",
+          "hl": false
+        }
+      ]
+    },
+    {
+      "line": 12,
+      "s": 37.231,
+      "e": 37.674,
+      "words": [
+        {
+          "w": "Dude,",
+          "hl": false
+        }
+      ]
+    },
+    {
+      "line": 12,
+      "s": 37.674,
+      "e": 37.977,
+      "words": [
+        {
+          "w": "bugs",
+          "hl": false
+        }
+      ]
+    },
+    {
+      "line": 12,
+      "s": 37.977,
+      "e": 38.281,
+      "words": [
+        {
+          "w": "don't",
+          "hl": false
+        }
+      ]
+    },
+    {
+      "line": 12,
+      "s": 38.281,
+      "e": 38.584,
+      "words": [
+        {
+          "w": "have",
+          "hl": false
+        }
+      ]
+    },
+    {
+      "line": 12,
+      "s": 38.584,
+      "e": 39.214,
+      "words": [
+        {
+          "w": "faces.",
+          "hl": true
+        }
+      ]
+    },
+    {
+      "line": 13,
+      "s": 39.617,
+      "e": 40.147,
+      "words": [
+        {
+          "w": "He",
+          "hl": false
+        },
+        {
+          "w": "sprinted",
+          "hl": true
+        }
+      ]
+    },
+    {
+      "line": 13,
+      "s": 40.147,
+      "e": 40.377,
+      "words": [
+        {
+          "w": "back",
+          "hl": false
+        }
+      ]
+    },
+    {
+      "line": 13,
+      "s": 40.377,
+      "e": 40.677,
+      "words": [
+        {
+          "w": "across",
+          "hl": false
+        }
+      ]
+    },
+    {
+      "line": 13,
+      "s": 40.677,
+      "e": 40.872,
+      "words": [
+        {
+          "w": "the",
+          "hl": false
+        }
+      ]
+    },
+    {
+      "line": 13,
+      "s": 40.872,
+      "e": 41.452,
+      "words": [
+        {
+          "w": "street...",
+          "hl": false
+        }
+      ]
+    },
+    {
+      "line": 14,
+      "s": 41.855,
+      "e": 42.046,
+      "words": [
+        {
+          "w": "...and",
+          "hl": false
+        }
+      ]
+    },
+    {
+      "line": 14,
+      "s": 42.046,
+      "e": 42.375,
+      "words": [
+        {
+          "w": "slammed",
+          "hl": true
+        }
+      ]
+    },
+    {
+      "line": 14,
+      "s": 42.375,
+      "e": 42.635,
+      "words": [
+        {
+          "w": "right",
+          "hl": false
+        }
+      ]
+    },
+    {
+      "line": 14,
+      "s": 42.635,
+      "e": 42.861,
+      "words": [
+        {
+          "w": "into",
+          "hl": false
+        }
+      ]
+    },
+    {
+      "line": 14,
+      "s": 42.861,
+      "e": 43.522,
+      "words": [
+        {
+          "w": "my",
+          "hl": false
+        },
+        {
+          "w": "door!",
+          "hl": false
+        }
+      ]
+    },
+    {
+      "line": 15,
+      "s": 45.125,
+      "e": 45.545,
+      "words": [
+        {
+          "w": "The",
+          "hl": false
+        },
+        {
+          "w": "whole",
+          "hl": false
+        }
+      ]
+    },
+    {
+      "line": 15,
+      "s": 45.545,
+      "e": 45.788,
+      "words": [
+        {
+          "w": "house",
+          "hl": false
+        }
+      ]
+    },
+    {
+      "line": 15,
+      "s": 45.788,
+      "e": 46.31,
+      "words": [
+        {
+          "w": "shook.",
+          "hl": true
+        }
+      ]
+    },
+    {
+      "line": 16,
+      "s": 46.713,
+      "e": 47.202,
+      "words": [
+        {
+          "w": "Bro...",
+          "hl": false
+        }
+      ]
+    },
+    {
+      "line": 16,
+      "s": 47.202,
+      "e": 47.425,
+      "words": [
+        {
+          "w": "does",
+          "hl": false
+        }
+      ]
+    },
+    {
+      "line": 16,
+      "s": 47.425,
+      "e": 47.804,
+      "words": [
+        {
+          "w": "my",
+          "hl": false
+        },
+        {
+          "w": "head",
+          "hl": false
+        }
+      ]
+    },
+    {
+      "line": 16,
+      "s": 47.804,
+      "e": 48.027,
+      "words": [
+        {
+          "w": "look",
+          "hl": false
+        }
+      ]
+    },
+    {
+      "line": 16,
+      "s": 48.027,
+      "e": 48.496,
+      "words": [
+        {
+          "w": "big?!",
+          "hl": true
+        }
+      ]
+    },
+    {
+      "line": 17,
+      "s": 48.899,
+      "e": 49.268,
+      "words": [
+        {
+          "w": "He",
+          "hl": false
+        },
+        {
+          "w": "was",
+          "hl": false
+        }
+      ]
+    },
+    {
+      "line": 17,
+      "s": 49.268,
+      "e": 49.728,
+      "words": [
+        {
+          "w": "completely",
+          "hl": false
+        }
+      ]
+    },
+    {
+      "line": 17,
+      "s": 49.728,
+      "e": 50.041,
+      "words": [
+        {
+          "w": "wedged",
+          "hl": true
+        }
+      ]
+    },
+    {
+      "line": 17,
+      "s": 50.041,
+      "e": 50.41,
+      "words": [
+        {
+          "w": "in",
+          "hl": false
+        },
+        {
+          "w": "the",
+          "hl": false
+        }
+      ]
+    },
+    {
+      "line": 17,
+      "s": 50.41,
+      "e": 51.04,
+      "words": [
+        {
+          "w": "doorway.",
+          "hl": false
+        }
+      ]
+    },
+    {
+      "line": 18,
+      "s": 51.443,
+      "e": 51.652,
+      "words": [
+        {
+          "w": "Nah",
+          "hl": false
+        }
+      ]
+    },
+    {
+      "line": 18,
+      "s": 51.652,
+      "e": 52.002,
+      "words": [
+        {
+          "w": "bro,",
+          "hl": false
+        }
+      ]
+    },
+    {
+      "line": 18,
+      "s": 52.002,
+      "e": 52.363,
+      "words": [
+        {
+          "w": "totally",
+          "hl": true
+        }
+      ]
+    },
+    {
+      "line": 18,
+      "s": 52.363,
+      "e": 52.967,
+      "words": [
+        {
+          "w": "normal!",
+          "hl": false
+        }
+      ]
+    },
+    {
+      "line": 19,
+      "s": 54.77,
+      "e": 55.149,
+      "words": [
+        {
+          "w": "Okay,",
+          "hl": false
+        }
+      ]
+    },
+    {
+      "line": 19,
+      "s": 55.149,
+      "e": 55.389,
+      "words": [
+        {
+          "w": "that",
+          "hl": false
+        }
+      ]
+    },
+    {
+      "line": 19,
+      "s": 55.389,
+      "e": 55.591,
+      "words": [
+        {
+          "w": "one",
+          "hl": false
+        }
+      ]
+    },
+    {
+      "line": 19,
+      "s": 55.591,
+      "e": 56.295,
+      "words": [
+        {
+          "w": "backfired.",
+          "hl": true
+        }
+      ]
+    },
+    {
+      "line": 20,
+      "s": 56.698,
+      "e": 56.959,
+      "words": [
+        {
+          "w": "Moral",
+          "hl": false
+        }
+      ]
+    },
+    {
+      "line": 20,
+      "s": 56.959,
       "e": 57.307,
+      "words": [
+        {
+          "w": "of",
+          "hl": false
+        },
+        {
+          "w": "the",
+          "hl": false
+        }
+      ]
+    },
+    {
+      "line": 20,
+      "s": 57.307,
+      "e": 57.708,
       "words": [
         {
           "w": "story:",
@@ -1373,9 +2355,9 @@
       ]
     },
     {
-      "line": 11,
-      "s": 57.307,
-      "e": 57.667,
+      "line": 20,
+      "s": 57.708,
+      "e": 57.969,
       "words": [
         {
           "w": "never",
@@ -1384,9 +2366,9 @@
       ]
     },
     {
-      "line": 11,
-      "s": 57.667,
-      "e": 57.931,
+      "line": 20,
+      "s": 57.969,
+      "e": 58.161,
       "words": [
         {
           "w": "lie",
@@ -1395,9 +2377,9 @@
       ]
     },
     {
-      "line": 11,
-      "s": 57.931,
-      "e": 58.458,
+      "line": 20,
+      "s": 58.161,
+      "e": 58.544,
       "words": [
         {
           "w": "in",
@@ -1410,8 +2392,8 @@
       ]
     },
     {
-      "line": 11,
-      "s": 58.458,
+      "line": 20,
+      "s": 58.544,
       "e": 60,
       "words": [
         {
